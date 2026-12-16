@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK Lok Yuk Telipok, Tuaran — Ceria, Kreatif & Cemerlang!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Playful Rounded Headings) & Plus Jakarta Sans (Clean Readable Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for friendly rounded icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        tealPrimary: '#0D9488',
+                        tealLight: '#CCFBF1',
+                        oceanBlue: '#0284C7',
+                        oceanLight: '#E0F2FE',
+                        turquoise: '#14B8A6',
+                        sunnyYellow: '#FBBF24',
+                        sunnyLight: '#FEF3C7',
+                        coralPop: '#FB7185',
+                        coralLight: '#FFE4E6',
+                        inkDark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & playful background patterns */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-2deg); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 5s ease-in-out infinite; }
+        .animate-wiggle:hover { animation: wiggle 0.4s ease-in-out infinite; }
+        .animate-pulse-soft { animation: pulseSoft 3s ease-in-out infinite; }
+
+        /* Cute polka-dot & confetti background pattern */
+        .bg-kawaii-dots {
+            background-color: #F0FDFA;
+            background-image: 
+                radial-gradient(#5EEAD4 2px, transparent 2px),
+                radial-gradient(#BAE6FD 2px, #F0FDFA 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Grid notebook background for Di Puncak Amanah chart */
+        .bg-grid-notebook {
+            background-color: #FFFFFF;
+            background-image: 
+                linear-gradient(to right, #DBEAFE 1px, transparent 1px),
+                linear-gradient(to bottom, #DBEAFE 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+
+        .bg-hero-gradient {
+            background: linear-gradient(135deg, #CCFBF1 0%, #E0F2FE 50%, #FEF9C3 100%);
+        }
+
+        /* Bubbly 3D Button Press Effect */
+        .btn-bubbly {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.15);
+        }
+        .btn-bubbly:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 rgba(15, 23, 42, 0.18);
+        }
+        .btn-bubbly:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.15);
+        }
+
+        /* Playful Card Hover */
+        .kawaii-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .kawaii-card:hover {
+            transform: translateY(-6px) scale(1.01);
+        }
+
+        /* Dropdown animation */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.97);
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .group:hover .dropdown-menu,
+        .dropdown-open .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="font-sans text-inkDark bg-kawaii-dots antialiased selection:bg-sunnyYellow selection:text-inkDark overflow-x-hidden">
+
+    <!-- Top Cheerful Announcement Banner -->
+    <div class="bg-gradient-to-r from-tealPrimary via-turquoise to-oceanBlue text-white text-xs sm:text-sm py-2 px-4 relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-medium">
+                <span data-i18n="tickerBadge" class="bg-sunnyYellow text-inkDark font-display font-bold px-2.5 py-0.5 rounded-full text-xs animate-pulse">✨ HEBAHAN</span>
+                <span id="topTickerText" data-i18n="tickerText">Pendaftaran Murid Tahun 1 Sesi 2027 kini dibuka! Jom sertai keluarga ceria SK Lok Yuk Telipok!</span>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4 text-teal-50 text-xs font-medium ml-auto md:ml-0">
+                <span class="hidden md:inline"><i class="fa-solid fa-phone mr-1 text-sunnyYellow"></i> 088-491045</span>
+                <span class="hidden lg:inline"><i class="fa-solid fa-envelope mr-1 text-sunnyYellow"></i> xca4351@moe.edu.my</span>
+                <span class="hidden sm:inline bg-white/20 px-2.5 py-0.5 rounded-full">XCA4351</span>
+                <!-- Cheerful 4-Language Switcher Pill -->
+                <div class="flex items-center gap-1 bg-white/20 backdrop-blur-sm p-1 rounded-full border border-white/30" role="group" aria-label="Language Switcher">
+                    <button onclick="setLanguage('ms')" id="lang-ms" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-display font-bold bg-sunnyYellow text-inkDark transition">BM</button>
+                    <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-display font-bold text-white hover:bg-white/20 transition">EN</button>
+                    <button onclick="setLanguage('ar')" id="lang-ar" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-display font-bold text-white hover:bg-white/20 transition">عربي</button>
+                    <button onclick="setLanguage('zh')" id="lang-zh" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-display font-bold text-white hover:bg-white/20 transition">中文</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Rounded Navigation Bar -->
+    <header class="sticky top-2 z-40 px-3 sm:px-6 pt-2">
+        <nav class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md rounded-full shadow-lg shadow-teal-900/10 border-2 border-teal-100 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            
+            <!-- School Logo & Brand Identity -->
+            <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1 shadow-md border-2 border-teal-200 group-hover:rotate-6 transition-transform flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="https://drive.google.com/thumbnail?id=1LPnF39TTmBpbdqF49zS-d8dIX28O1-tG&sz=w256" 
+                         alt="Logo Rasmi SK Lok Yuk Telipok" 
+                         class="w-full h-full object-contain rounded-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x120/0D9488/FFFFFF?text=SKLYT';">
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-base sm:text-lg text-tealPrimary block tracking-tight">SK LOK YUK TELIPOK</span>
+                    <span class="text-[11px] sm:text-xs font-semibold text-oceanBlue flex items-center gap-1">
+                        <span>Tuaran, Sabah</span>
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-coralPop"></span>
+                        <span data-i18n="brandTagline" class="text-slate-500 hidden sm:inline">Ceria & Cemerlang</span>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu Links with Cute Icons & Dropdowns -->
+            <div class="hidden lg:flex items-center gap-1 xl:gap-2 font-display font-medium text-sm">
+                <a href="#home" class="px-3.5 py-2 rounded-full bg-tealLight/70 text-tealPrimary hover:bg-tealPrimary hover:text-white transition-colors flex items-center gap-1.5">
+                    <span>🏠</span> <span data-i18n="navHome">Utama</span>
+                </a>
+
+                <!-- Dropdown: Profil Sekolah -->
+                <div class="relative group">
+                    <button class="px-3.5 py-2 rounded-full text-slate-700 hover:bg-oceanLight hover:text-oceanBlue transition-colors flex items-center gap-1.5">
+                        <span>🏫</span> <span data-i18n="navProfile">Profil</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full pt-3 w-64 z-50">
+                        <div class="bg-white rounded-3xl shadow-xl border-2 border-oceanLight p-2.5 space-y-1">
+                            <a href="#welcome" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-oceanLight/70 text-slate-700 hover:text-oceanBlue transition">
+                                <span class="w-7 h-7 rounded-xl bg-tealLight flex items-center justify-center text-sm">👋</span>
+                                <span>Kata Aluan Guru Besar</span>
+                            </a>
+                            <a href="#profile" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-oceanLight/70 text-slate-700 hover:text-oceanBlue transition">
+                                <span class="w-7 h-7 rounded-xl bg-sunnyLight flex items-center justify-center text-sm">🌟</span>
+                                <span>Visi, Misi & Motto</span>
+                            </a>
+                            <a href="#logo-meaning" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-oceanLight/70 text-slate-700 hover:text-oceanBlue transition">
+                                <span class="w-7 h-7 rounded-xl bg-tealLight flex items-center justify-center text-sm">🛡️</span>
+                                <span>Maksud Logo Sekolah</span>
+                            </a>
+                            <a href="#school-song" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-oceanLight/70 text-slate-700 hover:text-oceanBlue transition">
+                                <span class="w-7 h-7 rounded-xl bg-coralLight flex items-center justify-center text-sm">🎵</span>
+                                <span>Lagu Sekolah</span>
+                            </a>
+                            <a href="#history" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-oceanLight/70 text-slate-700 hover:text-oceanBlue transition">
+                                <span class="w-7 h-7 rounded-xl bg-oceanLight flex items-center justify-center text-sm">📜</span>
+                                <span>Sejarah Sekolah</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown: Warga Sekolah -->
+                <div class="relative group">
+                    <button class="px-3.5 py-2 rounded-full text-slate-700 hover:bg-sunnyLight hover:text-amber-800 transition-colors flex items-center gap-1.5">
+                        <span>👩‍🏫</span> <span>Warga</span> <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full pt-3 w-64 z-50">
+                        <div class="bg-white rounded-3xl shadow-xl border-2 border-sunnyLight p-2.5 space-y-1">
+                            <a href="#admin-chart" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-sunnyLight/70 text-slate-700 hover:text-amber-800 transition">
+                                <span class="w-7 h-7 rounded-xl bg-sunnyLight flex items-center justify-center text-sm">👑</span>
+                                <span>Barisan Pentadbir</span>
+                            </a>
+                            <a href="#ketua-panitia" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-sunnyLight/70 text-slate-700 hover:text-amber-800 transition">
+                                <span class="w-7 h-7 rounded-xl bg-tealLight flex items-center justify-center text-sm">📖</span>
+                                <span>Barisan Ketua Panitia</span>
+                            </a>
+                            <a href="#direktori-guru" class="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl hover:bg-sunnyLight/70 text-slate-700 hover:text-amber-800 transition">
+                                <span class="w-7 h-7 rounded-xl bg-oceanLight flex items-center justify-center text-sm">📂</span>
+                                <span>Guru & AKP (Direktori)</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#news" class="px-3.5 py-2 rounded-full text-slate-700 hover:bg-coralLight hover:text-rose-600 transition-colors flex items-center gap-1.5">
+                    <span>📰</span> <span data-i18n="navNews">Berita</span>
+                </a>
+                <a href="#programs" class="px-3.5 py-2 rounded-full text-slate-700 hover:bg-tealLight hover:text-tealPrimary transition-colors flex items-center gap-1.5">
+                    <span>🎨</span> <span data-i18n="navPrograms">Program</span>
+                </a>
+                <a href="#gallery" class="px-3.5 py-2 rounded-full text-slate-700 hover:bg-oceanLight hover:text-oceanBlue transition-colors flex items-center gap-1.5">
+                    <span>📸</span> <span data-i18n="navGallery">Galeri</span>
+                </a>
+            </div>
+
+            <!-- Right Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleSearchModal()" aria-label="Cari di laman web" class="w-10 h-10 rounded-full bg-tealLight/70 hover:bg-tealPrimary text-tealPrimary hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex btn-bubbly bg-gradient-to-r from-tealPrimary to-oceanBlue text-white font-display font-bold text-xs px-4 py-2.5 rounded-full items-center gap-1.5">
+                    <span>💌</span> <span data-i18n="navContact">Hubungi</span>
+                </a>
+                <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="lg:hidden w-10 h-10 rounded-full bg-sunnyLight text-inkDark flex items-center justify-center">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto bg-white rounded-3xl shadow-xl border-2 border-teal-100 p-4 space-y-1.5 font-display font-medium text-sm">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl bg-tealLight/60 text-tealPrimary">🏠 Utama</a>
+            <a href="#welcome" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">👋 Kata Aluan Guru Besar</a>
+            <a href="#profile" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">🌟 Visi, Misi & Motto</a>
+            <a href="#logo-meaning" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">🛡️ Maksud Logo Sekolah</a>
+            <a href="#school-song" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">🎵 Lagu Sekolah</a>
+            <a href="#history" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">📜 Sejarah Sekolah</a>
+            <a href="#admin-chart" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">👑 Carta Barisan Pentadbir</a>
+            <a href="#ketua-panitia" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">📖 Barisan Ketua Panitia</a>
+            <a href="#direktori-guru" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">📂 Direktori Guru & AKP</a>
+            <a href="#news" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">📰 Berita & Pengumuman</a>
+            <a href="#programs" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">🎨 Program Akademik & Kokurikulum</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl hover:bg-slate-50">📸 Galeri Ceria</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl bg-gradient-to-r from-tealPrimary to-oceanBlue text-white text-center font-bold mt-2">💌 Hubungi Kami</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="pt-6 pb-14 sm:pt-10 sm:pb-20 px-4 sm:px-6 relative overflow-hidden">
+        <!-- Floating Cute Decorative Emojis -->
+        <div class="hidden md:block absolute top-14 left-10 text-4xl animate-float pointer-events-none select-none">🌈</div>
+        <div class="hidden md:block absolute top-24 right-14 text-4xl animate-float-reverse pointer-events-none select-none">✏️</div>
+        <div class="hidden lg:block absolute bottom-12 left-16 text-4xl animate-float-reverse pointer-events-none select-none">🎒</div>
+        <div class="hidden lg:block absolute bottom-16 right-16 text-4xl animate-float pointer-events-none select-none">🌟</div>
+
+        <div class="max-w-7xl mx-auto bg-hero-gradient rounded-[2.8rem] sm:rounded-[3.5rem] p-6 sm:p-10 lg:p-14 border-4 border-white shadow-xl shadow-teal-900/10 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left Hero Copy -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm text-tealPrimary font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm border border-teal-100">
+                        <span>🏫</span>
+                        <span data-i18n="heroBadge">Selamat Datang ke Laman Web Rasmi</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-inkDark leading-tight">
+                        <span data-i18n="heroTitle1">Belajar Dengan</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-tealPrimary via-oceanBlue to-coralPop" data-i18n="heroTitle2">Ceria, Kreatif & Cemerlang!</span> ✨
+                    </h1>
+
+                    <p data-i18n="heroDesc" class="text-slate-600 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>SK Lok Yuk Telipok, Tuaran</strong> melahirkan generasi berilmu, berakhlak mulia, dan berdaya saing berteraskan cogan kata <em>“Cita Usaha Jaya”</em> dalam persekitaran yang selamat dan menyeronokkan.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#profile" class="btn-bubbly bg-gradient-to-r from-tealPrimary to-oceanBlue text-white font-display font-bold text-sm px-7 py-3.5 rounded-full inline-flex items-center gap-2">
+                            <span>🚀</span> <span data-i18n="heroBtnExplore">Kenali Sekolah Kami</span>
+                        </a>
+                        <a href="#admin-chart" class="btn-bubbly bg-white text-inkDark hover:bg-sunnyLight font-display font-bold text-sm px-6 py-3.5 rounded-full border-2 border-teal-100 inline-flex items-center gap-2">
+                            <span>👩‍🏫</span> <span>Warga Pendidik</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Fun Stats -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0">
+                        <div class="bg-white/85 rounded-2xl p-3 text-center border border-white shadow-sm">
+                            <div class="font-display font-bold text-xl sm:text-2xl text-tealPrimary">1920</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Tahun Ditubuhkan</div>
+                        </div>
+                        <div class="bg-white/85 rounded-2xl p-3 text-center border border-white shadow-sm">
+                            <div class="font-display font-bold text-xl sm:text-2xl text-oceanBlue">XCA4351</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Kod Sekolah KPM</div>
+                        </div>
+                        <div class="bg-white/85 rounded-2xl p-3 text-center border border-white shadow-sm">
+                            <div class="font-display font-bold text-xl sm:text-2xl text-rose-500">100%</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Sekolah Penyayang</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Emblem & Motto Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="bg-white/95 backdrop-blur-sm rounded-[2.5rem] p-7 sm:p-8 border-4 border-sunnyLight shadow-2xl max-w-sm w-full text-center relative kawaii-card">
+                        <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-sunnyYellow text-inkDark font-display font-bold text-xs px-4 py-1 rounded-full shadow">
+                            ⭐ MOTTO: CITA USAHA JAYA
+                        </span>
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto my-3 rounded-3xl bg-gradient-to-br from-tealLight/50 to-oceanLight/50 p-3 flex items-center justify-center shadow-inner animate-pulse-soft">
+                            <img src="https://drive.google.com/thumbnail?id=1LPnF39TTmBpbdqF49zS-d8dIX28O1-tG&sz=w512" 
+                                 alt="Lencana Rasmi SK Lok Yuk Telipok" 
+                                 class="w-full h-full object-contain"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/240x240/0D9488/FFFFFF?text=SK+LOK+YUK';">
+                        </div>
+                        <h2 class="font-display font-bold text-xl text-inkDark">SK Lok Yuk Telipok</h2>
+                        <p class="text-xs font-semibold text-tealPrimary mt-0.5">Peti Surat 176, 89208 Tuaran, Sabah</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs font-display font-bold text-slate-600">
+                            <a href="#logo-meaning" class="px-3 py-1.5 rounded-full bg-tealLight/70 text-tealPrimary hover:bg-tealPrimary hover:text-white transition">🛡️ Maksud Logo</a>
+                            <a href="#school-song" class="px-3 py-1.5 rounded-full bg-coralLight/70 text-rose-600 hover:bg-coralPop hover:text-white transition">🎵 Lagu Sekolah</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KATA ALUAN GURU BESAR (LIM SIEN CHING) -->
+    <section id="welcome" class="py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto bg-white rounded-[2.8rem] p-6 sm:p-10 lg:p-12 shadow-xl shadow-teal-900/5 border-2 border-teal-100">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Headmistress Portrait -->
+                <div class="lg:col-span-4 flex flex-col items-center text-center">
+                    <div class="relative">
+                        <div class="w-48 h-56 sm:w-56 sm:h-64 rounded-[2.2rem] bg-gradient-to-br from-tealLight via-oceanLight to-sunnyLight p-2 shadow-lg border-4 border-white overflow-hidden">
+                            <img src="https://drive.google.com/thumbnail?id=1-sV9Gxm1Svdeq4D2is6Af88nux5Fo3Y_&sz=w512" 
+                                 alt="Puan Lim Sien Ching — Guru Besar SK Lok Yuk Telipok" 
+                                 class="w-full h-full object-cover object-top rounded-[1.7rem]"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/320x380/0D9488/FFFFFF?text=LIM+SIEN+CHING';">
+                        </div>
+                        <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-tealPrimary text-white font-display font-bold text-xs px-4 py-1.5 rounded-full shadow-md">
+                            👑 GURU BESAR
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-inkDark mt-6">LIM SIEN CHING</h3>
+                    <p class="text-xs font-semibold text-oceanBlue">Guru Besar SK Lok Yuk Telipok, Tuaran</p>
+                </div>
+
+                <!-- Welcome Speech -->
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="inline-flex items-center gap-1.5 bg-sunnyLight text-amber-800 font-display font-bold text-xs px-4 py-1.5 rounded-full">
+                        <span>👋</span> KATA ALUAN GURU BESAR
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-inkDark">
+                        Salam Sejahtera & Salam Malaysia MADANI 🌸
+                    </h2>
+                    <div class="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            Selamat datang ke portal rasmi <strong>Sekolah Kebangsaan Lok Yuk Telipok, Tuaran</strong>. Laman sesawang ini dibangunkan sebagai jambatan penghubung yang mesra antara pihak sekolah, ibu bapa, murid-murid, serta seluruh komuniti setempat.
+                        </p>
+                        <p>
+                            Seiring dengan cogan kata keramat sekolah kita iaitu <strong>“Cita Usaha Jaya”</strong>, seluruh warga pendidik dan Anggota Kumpulan Pelaksana (AKP) sentiasa komited memupuk kecemerlangan holistik merangkumi aspek akademik, sahsiah terpuji, dan kokurikulum dalam suasana pembelajaran yang ceria dan kondusif.
+                        </p>
+                        <p>
+                            Semoga portal ini menjadi sumber rujukan yang bermanfaat serta memperkukuh lagi muafakat kita demi kejayaan anak-anak didik tercinta.
+                        </p>
+                    </div>
+                    <div class="pt-2 flex items-center gap-3">
+                        <div class="h-1 w-12 rounded-full bg-tealPrimary"></div>
+                        <span class="font-display font-bold text-sm text-tealPrimary">Lim Sien Ching — Guru Besar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISI, MISI & MOTTO SEKOLAH -->
+    <section id="profile" class="py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 bg-tealLight text-tealPrimary font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                    <span>🌟</span> HALA TUJU & IDENTITI
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Visi, Misi & Motto Sekolah 🎯
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Visi -->
+                <div class="bg-white rounded-[2.4rem] p-7 border-2 border-teal-100 shadow-lg kawaii-card text-center">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-tealLight text-3xl flex items-center justify-center mb-4">🔭</div>
+                    <h3 class="font-display font-bold text-xl text-tealPrimary mb-2">VISI KPM</h3>
+                    <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+                        “Pendidikan Berkualiti, Insan Terdidik, Negara Sejahtera.”
+                    </p>
+                </div>
+
+                <!-- Misi -->
+                <div class="bg-white rounded-[2.4rem] p-7 border-2 border-sky-100 shadow-lg kawaii-card text-center">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-oceanLight text-3xl flex items-center justify-center mb-4">🚀</div>
+                    <h3 class="font-display font-bold text-xl text-oceanBlue mb-2">MISI KPM</h3>
+                    <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
+                        “Melestarikan Sistem Pendidikan yang Berkualiti untuk Membangunkan Potensi Individu bagi Memenuhi Aspirasi Negara.”
+                    </p>
+                </div>
+
+                <!-- Motto -->
+                <div class="bg-gradient-to-br from-sunnyLight via-amber-50 to-coralLight/50 rounded-[2.4rem] p-7 border-2 border-amber-200 shadow-lg kawaii-card text-center">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-white text-3xl flex items-center justify-center mb-4 shadow-sm">🏆</div>
+                    <h3 class="font-display font-bold text-xl text-amber-700 mb-2">MOTTO SEKOLAH</h3>
+                    <p class="font-display font-bold text-2xl text-inkDark mb-1">“CITA USAHA JAYA”</p>
+                    <p class="text-slate-600 text-xs sm:text-sm">
+                        Warga sekolah berusaha bersungguh-sungguh untuk mencapai segala cita-cita.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAKSUD LOGO SEKOLAH (9 SIMBOL & WARNA) -->
+    <section id="logo-meaning" class="py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto bg-white/90 backdrop-blur-sm rounded-[3rem] p-6 sm:p-10 lg:p-12 border-2 border-teal-100 shadow-xl">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 bg-sunnyLight text-amber-800 font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                    <span>🛡️</span> LAMBANG KEBANGGAAN KAMI
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Maksud Logo Sekolah 🎨
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Setiap warna dan simbol pada lencana rasmi SK Lok Yuk Telipok membawa falsafah murni yang menjadi pegangan seluruh warga sekolah.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Center/Left Emblem Showcase -->
+                <div class="lg:col-span-4 flex flex-col items-center text-center bg-gradient-to-b from-tealLight/60 via-oceanLight/50 to-sunnyLight/60 rounded-[2.5rem] p-8 border-2 border-white shadow-md">
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-white p-4 shadow-lg flex items-center justify-center mb-5 animate-float">
+                        <img src="https://drive.google.com/thumbnail?id=1LPnF39TTmBpbdqF49zS-d8dIX28O1-tG&sz=w512" 
+                             alt="Logo Rasmi SK Lok Yuk Telipok" 
+                             class="w-full h-full object-contain"
+                             onerror="this.onerror=null; this.src='https://placehold.co/240x240/0D9488/FFFFFF?text=LOGO+SKLYT';">
+                    </div>
+                    <span class="bg-tealPrimary text-white font-display font-bold text-xs px-4 py-1 rounded-full mb-2">LENCANA RASMI</span>
+                    <h3 class="font-display font-bold text-xl text-inkDark">SK Lok Yuk Telipok</h3>
+                    <p class="text-xs text-slate-600 mt-1">9 Elemen Warna & Simbol Falsafah Sekolah</p>
+                </div>
+
+                <!-- 9 Meanings Grid -->
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- 1. Kuning -->
+                    <div class="bg-amber-50/90 rounded-3xl p-4 border-2 border-amber-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-amber-400 text-inkDark font-display font-bold text-xs flex items-center justify-center shadow-sm">1</span>
+                            <h4 class="font-display font-bold text-base text-amber-900">🟡 Kuning</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Lambang keikhlasan warga sekolah dalam menyebar dan menimba ilmu.</p>
+                    </div>
+
+                    <!-- 2. Biru -->
+                    <div class="bg-sky-50/90 rounded-3xl p-4 border-2 border-sky-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-oceanBlue text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">2</span>
+                            <h4 class="font-display font-bold text-base text-sky-900">🔵 Biru</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Lambang kerukunan dan semangat padu warga sekolah.</p>
+                    </div>
+
+                    <!-- 3. Merah -->
+                    <div class="bg-rose-50/90 rounded-3xl p-4 border-2 border-rose-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-rose-500 text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">3</span>
+                            <h4 class="font-display font-bold text-base text-rose-900">🔴 Merah</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Lambang semangat kekuatan setiap warga.</p>
+                    </div>
+
+                    <!-- 4. Motto Cita Usaha Jaya -->
+                    <div class="bg-teal-50/90 rounded-3xl p-4 border-2 border-teal-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-tealPrimary text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">4</span>
+                            <h4 class="font-display font-bold text-sm text-teal-900">🏆 Cita Usaha Jaya</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Warga sekolah berusaha bersungguh-sungguh untuk mencapai segala cita-cita.</p>
+                    </div>
+
+                    <!-- 5. Buku dan Mata Pena -->
+                    <div class="bg-indigo-50/90 rounded-3xl p-4 border-2 border-indigo-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-500 text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">5</span>
+                            <h4 class="font-display font-bold text-sm text-indigo-900">📖 Buku & Mata Pena</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Sebagai sumber ilmu untuk mencapai kejayaan.</p>
+                    </div>
+
+                    <!-- 6. Obor Yang Menyala -->
+                    <div class="bg-orange-50/90 rounded-3xl p-4 border-2 border-orange-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-orange-500 text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">6</span>
+                            <h4 class="font-display font-bold text-sm text-orange-900">🔥 Obor Menyala</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Semangat juang yang tinggi pada setiap warga sekolah.</p>
+                    </div>
+
+                    <!-- 7. Roda Bergigi -->
+                    <div class="bg-slate-100/90 rounded-3xl p-4 border-2 border-slate-300 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-slate-700 text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">7</span>
+                            <h4 class="font-display font-bold text-sm text-slate-900">⚙️ Roda Bergigi</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Semangat juang yang tinggi tanpa jemu, sanggup menempuh pelbagai halangan.</p>
+                    </div>
+
+                    <!-- 8. Garisan Hijau -->
+                    <div class="bg-emerald-50/90 rounded-3xl p-4 border-2 border-emerald-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">8</span>
+                            <h4 class="font-display font-bold text-sm text-emerald-900">🟢 Garisan Hijau</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Ketertiban warga sekolah mencapai ilmu pengetahuan.</p>
+                    </div>
+
+                    <!-- 9. Bentuk Bulat -->
+                    <div class="bg-purple-50/90 rounded-3xl p-4 border-2 border-purple-200 kawaii-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-purple-600 text-white font-display font-bold text-xs flex items-center justify-center shadow-sm">9</span>
+                            <h4 class="font-display font-bold text-sm text-purple-900">⭕ Bentuk Bulat</h4>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">Kesepakatan warga sekolah dalam mengharumkan serta memertabatkan sekolah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAGU SEKOLAH: "CITA USAHA JAYA" -->
+    <section id="school-song" class="py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto bg-gradient-to-br from-oceanLight/90 via-white to-coralLight/70 rounded-[3rem] p-6 sm:p-10 lg:p-12 border-4 border-white shadow-xl relative overflow-hidden">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 bg-coralPop text-white font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3 shadow-sm">
+                    <span>🎵</span> LAGU RASMI SEKOLAH
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    “CITA USAHA JAYA” 🎶
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                    Lagu & Lirik: <strong>En. Joimin B. Yabi</strong>, <strong>En. Saidon B. Jinsit</strong> & <strong>Guru-guru SK. Lok Yuk Telipok</strong>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                <!-- Verse 1 & 2 -->
+                <div class="md:col-span-7 bg-white/95 rounded-[2.2rem] p-6 sm:p-8 border-2 border-sky-100 shadow-sm space-y-5 text-center md:text-left">
+                    <div>
+                        <span class="inline-block bg-oceanLight text-oceanBlue font-display font-bold text-[11px] px-3 py-0.5 rounded-full mb-2">Rangkap 1</span>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                            SK. Lok Yuk Sekolahku<br>
+                            Megah menuju gemilang<br>
+                            Warganya berwawasan padu<br>
+                            Capai cita murni bersama<br>
+                            Tangan dijulang mencapai tekad<br>
+                            Sukan berjaya mekar rohani
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-100 pt-4">
+                        <span class="inline-block bg-tealLight text-tealPrimary font-display font-bold text-[11px] px-3 py-0.5 rounded-full mb-2">Rangkap 2</span>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                            SK. Lok Yuk sekolahku<br>
+                            Megah menuju gemilang<br>
+                            Warganya berwawasan padu<br>
+                            Capai cita murni bersama<br>
+                            Harum di persada Kinabalu<br>
+                            Gemilang SK. Lok Yuk Telipok
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chorus & Copy Action -->
+                <div class="md:col-span-5 flex flex-col justify-between bg-gradient-to-br from-sunnyLight via-amber-100 to-coralLight/80 rounded-[2.2rem] p-6 sm:p-8 border-2 border-amber-200 shadow-sm text-center">
+                    <div>
+                        <span class="inline-block bg-sunnyYellow text-inkDark font-display font-bold text-xs px-3.5 py-1 rounded-full mb-4 shadow-sm">
+                            ⭐ KORUSD / CHORUS
+                        </span>
+                        <p class="font-display font-bold text-lg sm:text-xl text-inkDark leading-relaxed">
+                            “Cita Usaha Jaya<br>
+                            Cogan kata jadi nyata<br>
+                            Minda cergas jiwa berilmu<br>
+                            Jadi teras warga kami”
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-amber-200/70 space-y-3">
+                        <button onclick="copySchoolLyrics()" id="copyLyricsBtn" class="btn-bubbly w-full bg-tealPrimary hover:bg-oceanBlue text-white font-display font-bold text-xs py-3 px-4 rounded-full inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-copy"></i> <span>Salin Lirik Lagu</span>
+                        </button>
+                        <p id="copyLyricsStatus" class="text-[11px] font-semibold text-tealPrimary hidden">✅ Lirik lagu berjaya disalin!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEJARAH & LATAR BELAKANG SEKOLAH -->
+    <section id="history" class="py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto bg-white rounded-[2.8rem] p-6 sm:p-10 lg:p-12 border-2 border-sky-100 shadow-xl">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 bg-oceanLight text-oceanBlue font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                    <span>📜</span> WARISAN & PERJALANAN
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Sejarah & Latar Belakang Sekolah 🏛️
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Lebih satu abad menabur bakti mendidik anak bangsa di Pekan Telipok, Tuaran sejak tahun 1920.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-tealLight/40 rounded-3xl p-5 border-2 border-teal-100 kawaii-card">
+                    <span class="inline-block bg-tealPrimary text-white font-display font-bold text-xs px-3 py-1 rounded-full mb-3">Tahun 1920</span>
+                    <h3 class="font-display font-bold text-base text-inkDark mb-1.5">Penubuhan Awal Mission BCCM</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Diasaskan oleh pihak gereja Basel Christian Church of Malaysia (BCCM) di atas tapak seluas 2.5 hektar bagi memberi pendidikan awal kepada penduduk setempat.</p>
+                </div>
+
+                <div class="bg-oceanLight/40 rounded-3xl p-5 border-2 border-sky-100 kawaii-card">
+                    <span class="inline-block bg-oceanBlue text-white font-display font-bold text-xs px-3 py-1 rounded-full mb-3">Tahun 1983</span>
+                    <h3 class="font-display font-bold text-base text-inkDark mb-1.5">Status SRK Lok Yuk Telipok</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Sekolah mula menerima bantuan penuh daripada kerajaan dan dikenali sebagai Sekolah Rendah Kebangsaan (SRK) Lok Yuk Telipok dengan pertambahan blok bilik darjah.</p>
+                </div>
+
+                <div class="bg-sunnyLight/50 rounded-3xl p-5 border-2 border-amber-100 kawaii-card">
+                    <span class="inline-block bg-amber-500 text-white font-display font-bold text-xs px-3 py-1 rounded-full mb-3">Tahun 2005</span>
+                    <h3 class="font-display font-bold text-base text-inkDark mb-1.5">Penjenamaan SK Lok Yuk Telipok</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Diselaraskan di bawah Kementerian Pendidikan Malaysia sebagai Sekolah Kebangsaan (SK) Lok Yuk Telipok (Kod Sekolah: XCA4351).</p>
+                </div>
+
+                <div class="bg-coralLight/40 rounded-3xl p-5 border-2 border-rose-100 kawaii-card">
+                    <span class="inline-block bg-coralPop text-white font-display font-bold text-xs px-3 py-1 rounded-full mb-3">2006 – Kini</span>
+                    <h3 class="font-display font-bold text-base text-inkDark mb-1.5">Pemodenan & Kecemerlangan</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Menerima peruntukan Bantuan Geran Per Kapita (PCG) serta naik taraf prasarana digital dan kokurikulum bagi melahirkan murid cemerlang holistik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTA ORGANISASI BARISAN PENTADBIR ("DI PUNCAK AMANAH") -->
+    <section id="admin-chart" class="py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto bg-grid-notebook rounded-[3rem] p-6 sm:p-10 lg:p-12 border-4 border-sky-200 shadow-xl relative overflow-hidden">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10 relative z-10">
+                <span class="inline-flex items-center gap-1.5 bg-sunnyYellow text-inkDark font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3 shadow-sm">
+                    <span>👑</span> CARTA ORGANISASI PENTADBIRAN
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-orange-500 drop-shadow-sm">
+                    Di Puncak Amanah ✨
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1 font-medium">
+                    Barisan Kepimpinan & Pentadbir SK Lok Yuk Telipok, Tuaran
+                </p>
+            </div>
+
+            <!-- Hierarchy Tier 1: Guru Besar -->
+            <div class="flex flex-col items-center relative z-10">
+                <div class="bg-red-900 p-3 pb-4 rounded-2xl shadow-xl border-4 border-white max-w-[230px] w-full text-center text-white kawaii-card">
+                    <div class="aspect-[4/4.5] rounded-xl bg-red-950 overflow-hidden mb-3 border-2 border-red-200/40">
+                        <img src="https://drive.google.com/thumbnail?id=1-sV9Gxm1Svdeq4D2is6Af88nux5Fo3Y_&sz=w512" 
+                             alt="Guru Besar Lim Sien Ching" 
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x340/7F1D1D/FFFFFF?text=LIM+SIEN+CHING';">
+                    </div>
+                    <div class="font-display font-bold text-xs tracking-wider uppercase text-amber-200">GURU BESAR</div>
+                    <div class="font-display font-bold text-sm sm:text-base leading-tight mt-0.5">Lim Sien Ching</div>
+                </div>
+
+                <!-- Vertical Connector Line -->
+                <div class="w-1 h-8 bg-sky-400 rounded-full"></div>
+                <!-- Horizontal Branch Line on Desktop -->
+                <div class="hidden lg:block w-3/4 h-1 bg-sky-400 rounded-full"></div>
+            </div>
+
+            <!-- Hierarchy Tier 2: 4 Penolong Kanan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-4 lg:mt-4 relative z-10">
+                
+                <!-- PK Pentadbiran -->
+                <div class="bg-orange-500 p-3 pb-4 rounded-2xl shadow-lg border-4 border-white text-center text-white kawaii-card">
+                    <div class="aspect-[4/4.5] rounded-xl bg-orange-700 overflow-hidden mb-3 border-2 border-white/40">
+                        <img src="https://drive.google.com/thumbnail?id=1iY_qWuYi_YDlD1-ys3ZJxGTrObz9zcd6&sz=w512" 
+                             alt="PK Pentadbiran Norhidah Essin@Yusin" 
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x340/EA580C/FFFFFF?text=NORHIDAH';">
+                    </div>
+                    <div class="font-display font-bold text-xs tracking-wider uppercase text-amber-100">PK PENTADBIRAN</div>
+                    <div class="font-display font-bold text-sm leading-tight mt-0.5">Norhidah Essin@Yusin</div>
+                </div>
+
+                <!-- PK HEM -->
+                <div class="bg-purple-600 p-3 pb-4 rounded-2xl shadow-lg border-4 border-white text-center text-white kawaii-card">
+                    <div class="aspect-[4/4.5] rounded-xl bg-purple-800 overflow-hidden mb-3 border-2 border-white/40">
+                        <img src="https://drive.google.com/thumbnail?id=1egTQvyuE3g_KIoB6r4PBuaQoifj--fPK&sz=w512" 
+                             alt="PK HEM Veronica Oliver" 
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x340/7E22CE/FFFFFF?text=VERONICA';">
+                    </div>
+                    <div class="font-display font-bold text-xs tracking-wider uppercase text-purple-200">PK HEM</div>
+                    <div class="font-display font-bold text-sm leading-tight mt-0.5">Veronica Oliver</div>
+                </div>
+
+                <!-- PK Kokurikulum -->
+                <div class="bg-emerald-500 p-3 pb-4 rounded-2xl shadow-lg border-4 border-white text-center text-white kawaii-card">
+                    <div class="aspect-[4/4.5] rounded-xl bg-emerald-700 overflow-hidden mb-3 border-2 border-white/40">
+                        <img src="https://drive.google.com/thumbnail?id=15dk3ghKKFRcZgrWASiYWQ_jK2oSE6dXa&sz=w512" 
+                             alt="PK Kokurikulum Mohd Hafiz Abd Karim" 
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x340/10B981/FFFFFF?text=MOHD+HAFIZ';">
+                    </div>
+                    <div class="font-display font-bold text-xs tracking-wider uppercase text-emerald-100">PK KOKURIKULUM</div>
+                    <div class="font-display font-bold text-sm leading-tight mt-0.5">Mohd Hafiz Abd Karim</div>
+                </div>
+
+                <!-- PK Petang -->
+                <div class="bg-rose-500 p-3 pb-4 rounded-2xl shadow-lg border-4 border-white text-center text-white kawaii-card">
+                    <div class="aspect-[4/4.5] rounded-xl bg-rose-700 overflow-hidden mb-3 border-2 border-white/40">
+                        <img src="https://drive.google.com/thumbnail?id=1GDVcGl7driSyM5c6gnUrJUonoCX6z3x7&sz=w512" 
+                             alt="PK Petang John Chong Hoon Lung" 
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x340/F43F5E/FFFFFF?text=JOHN+CHONG';">
+                    </div>
+                    <div class="font-display font-bold text-xs tracking-wider uppercase text-rose-100">PK PETANG</div>
+                    <div class="font-display font-bold text-sm leading-tight mt-0.5">John Chong Hoon Lung</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BARISAN KETUA PANITIA & DIREKTORI GURU / AKP -->
+    <section id="ketua-panitia" class="py-12 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 bg-tealLight text-tealPrimary font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                    <span>📖</span> KEPIMPINAN KURIKULUM
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Barisan Ketua Panitia Mata Pelajaran 🎓
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Peneraju kecemerlangan akademik bagi 15 panitia mata pelajaran di SK Lok Yuk Telipok.
+                </p>
+            </div>
+
+            <!-- 15 Ketua Panitia Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+                
+                <!-- 1. Panitia BM -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-teal-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-tealLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1WpekfL7RQk8pv7YChg6DRDQbvjvO2vCE&sz=w400" alt="Roziah Moksin" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/0D9488/FFFFFF?text=BM';">
+                    </div>
+                    <span class="inline-block bg-tealLight text-tealPrimary font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA BM</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">ROZIAH MOKSIN</h4>
+                </div>
+
+                <!-- 2. Panitia BI -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-sky-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-oceanLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1Gg5gjgskBlcXp6hp01MKPEQFM_99CR9Z&sz=w400" alt="Rasinah Samoi" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/0284C7/FFFFFF?text=BI';">
+                    </div>
+                    <span class="inline-block bg-oceanLight text-oceanBlue font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA BI</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">RASINAH SAMOI</h4>
+                </div>
+
+                <!-- 3. Panitia Matematik -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-amber-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-sunnyLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1tc5EV0O0PoWvhxTpTAgAzQbiqEZIY6O2&sz=w400" alt="Farhah Wahidah Mohd Yusof" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/F59E0B/FFFFFF?text=MT';">
+                    </div>
+                    <span class="inline-block bg-sunnyLight text-amber-800 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA MATEMATIK</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">FARHAH WAHIDAH MOHD YUSOF</h4>
+                </div>
+
+                <!-- 4. Panitia Pendidikan Islam -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-emerald-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-emerald-50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1K-2GC-x-L6C9mirth7eYoYdejSMAVQjX&sz=w400" alt="Nasir Rahmatullah" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/10B981/FFFFFF?text=PI';">
+                    </div>
+                    <span class="inline-block bg-emerald-100 text-emerald-800 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PENDIDIKAN ISLAM</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">NASIR RAHMATULLAH</h4>
+                </div>
+
+                <!-- 5. Panitia Sains -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-indigo-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-indigo-50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1JcDAO1jPx9KiPl9x9PeZflUNhTkSDzf5&sz=w400" alt="Mohd Hisam Abd Mutalib" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/6366F1/FFFFFF?text=SAINS';">
+                    </div>
+                    <span class="inline-block bg-indigo-100 text-indigo-700 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA SAINS</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">MOHD HISAM ABD MUTALIB</h4>
+                </div>
+
+                <!-- 6. Panitia RBT -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-rose-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-coralLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1kWR7mELkCbpKuX5TRDU8lJ4CuKUDFM1D&sz=w400" alt="Lisabet Laura Lorence" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/FB7185/FFFFFF?text=RBT';">
+                    </div>
+                    <span class="inline-block bg-coralLight text-rose-600 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA RBT</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">LISABET LAURA LORENCE</h4>
+                </div>
+
+                <!-- 7. Panitia Sejarah -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-orange-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-orange-50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=182ZhJKhBksk2J5Ws6zARweeveSyTUW_N&sz=w400" alt="Asmeh Sapin" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/F97316/FFFFFF?text=SEJ';">
+                    </div>
+                    <span class="inline-block bg-orange-100 text-orange-700 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA SEJARAH</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">ASMEH SAPIN</h4>
+                </div>
+
+                <!-- 8. Panitia PJPK -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-teal-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-tealLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1NXymKpZPr4kAQSNZscTQDpacQ8j78_u-&sz=w400" alt="Norazman Rado" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/0D9488/FFFFFF?text=PJPK';">
+                    </div>
+                    <span class="inline-block bg-tealLight text-tealPrimary font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA PJPK</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">NORAZMAN RADO</h4>
+                </div>
+
+                <!-- 9. Panitia PSV -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-purple-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-purple-50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=16aSM6CBkOxLBWOYpIUSL9BVjcj5qbCZb&sz=w400" alt="Kasmiah Sabli" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/9333EA/FFFFFF?text=PSV';">
+                    </div>
+                    <span class="inline-block bg-purple-100 text-purple-700 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA PSV</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">KASMIAH SABLI</h4>
+                </div>
+
+                <!-- 10. Panitia Pendidikan Moral -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-sky-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-oceanLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1iXikfdczXmExxR8PXyAzoWo4YAnRvhsl&sz=w400" alt="Jeniffer Yakiun" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/0284C7/FFFFFF?text=PM';">
+                    </div>
+                    <span class="inline-block bg-oceanLight text-oceanBlue font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PENDIDIKAN MORAL</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">JENIFFER YAKIUN</h4>
+                </div>
+
+                <!-- 11. Panitia Alam dan Manusia -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-emerald-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-emerald-50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1b13OlmqEWHEA1i6Ty10QKrHUaoL5o10Z&sz=w400" alt="Noraini Eusebio" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/059669/FFFFFF?text=ADM';">
+                    </div>
+                    <span class="inline-block bg-emerald-100 text-emerald-800 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">ALAM & MANUSIA</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">NORAINI EUSEBIO</h4>
+                </div>
+
+                <!-- 12. Panitia Bahasa Arab -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-amber-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-sunnyLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1wBTYcy9sUUXWDhs69pzb7BvW5xy5oWjW&sz=w400" alt="Mohd Amir Irwan Abd Rashid" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/D97706/FFFFFF?text=BA';">
+                    </div>
+                    <span class="inline-block bg-sunnyLight text-amber-800 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">BAHASA ARAB</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">MOHD AMIR IRWAN ABD RASHID</h4>
+                </div>
+
+                <!-- 13. Panitia Muzik -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-rose-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-coralLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1wQpnlGYPKeZ3XmxRTXssT5NPXjPvBr0L&sz=w400" alt="Catherine Stephen" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/E11D48/FFFFFF?text=MUZIK';">
+                    </div>
+                    <span class="inline-block bg-coralLight text-rose-600 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">PANITIA MUZIK</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">CATHERINE STEPHEN</h4>
+                </div>
+
+                <!-- 14. Panitia Bahasa BKD -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-teal-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-tealLight/50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1mpx_YX_gFBAe0VH0oivdru4ceGa1_yBP&sz=w400" alt="Chrisconniela Julis" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/0D9488/FFFFFF?text=BKD';">
+                    </div>
+                    <span class="inline-block bg-tealLight text-tealPrimary font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">BAHASA BKD</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">CHRISCONNIELA JULIS</h4>
+                </div>
+
+                <!-- 15. Panitia Bahasa Cina -->
+                <div class="bg-white rounded-3xl p-3.5 border-2 border-red-100 shadow-md text-center kawaii-card">
+                    <div class="aspect-square rounded-2xl bg-red-50 overflow-hidden mb-3">
+                        <img src="https://drive.google.com/thumbnail?id=1-QlImVxnJMVA430Iac32a8X6nQXe01tf&sz=w400" alt="Chong Chee Yeng" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='https://placehold.co/240x240/DC2626/FFFFFF?text=BC';">
+                    </div>
+                    <span class="inline-block bg-red-100 text-red-700 font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full mb-1">BAHASA CINA</span>
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-inkDark leading-snug">CHONG CHEE YENG</h4>
+                </div>
+
+            </div>
+
+            <!-- Direktori Guru Prasekolah, Tahap 1, Tahap 2 & Barisan AKP Folder Banners -->
+            <div id="direktori-guru" class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 relative z-10">
+                
+                <!-- Guru Prasekolah -->
+                <div id="guru-prasekolah" class="bg-gradient-to-r from-tealLight/90 via-white to-sunnyLight/80 rounded-[2rem] p-5 sm:p-6 border-2 border-teal-200 shadow-md flex flex-col justify-between gap-4 kawaii-card">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-tealPrimary to-emerald-500 text-white text-xl flex items-center justify-center shadow-md shrink-0">
+                            🌈
+                        </div>
+                        <div>
+                            <span class="inline-block bg-tealPrimary text-white font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase mb-1">
+                                ✨ Direktori Pendidik
+                            </span>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-inkDark leading-snug">
+                                Barisan Guru Prasekolah
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Koleksi gambar & profil penuh Barisan Guru Prasekolah.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1acW-JwGv4oIxpQJuaw9XXUKRXb_TMUds?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-bubbly w-full justify-center bg-gradient-to-r from-tealPrimary to-emerald-500 text-white font-display font-bold text-xs px-5 py-3 rounded-full inline-flex items-center gap-2">
+                        <span>📂</span> <span>Guru Prasekolah ↗</span>
+                    </a>
+                </div>
+
+                <!-- Guru Tahap 1 -->
+                <div id="guru-tahap-1" class="bg-gradient-to-r from-sunnyLight/90 via-white to-coralLight/70 rounded-[2rem] p-5 sm:p-6 border-2 border-amber-200 shadow-md flex flex-col justify-between gap-4 kawaii-card">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-coralPop text-white text-xl flex items-center justify-center shadow-md shrink-0">
+                            🧸
+                        </div>
+                        <div>
+                            <span class="inline-block bg-coralPop text-white font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase mb-1">
+                                ✨ Direktori Pendidik
+                            </span>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-inkDark leading-snug">
+                                Barisan Guru Tahap 1 (Tahun 1–3)
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Koleksi gambar & profil penuh Barisan Guru Tahap 1.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/14TdPqKrkaY2Ub4vkXgNYzzVSfk3ASgt3?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-bubbly w-full justify-center bg-gradient-to-r from-amber-500 to-coralPop text-white font-display font-bold text-xs px-5 py-3 rounded-full inline-flex items-center gap-2">
+                        <span>📂</span> <span>Guru Tahap 1 ↗</span>
+                    </a>
+                </div>
+
+                <!-- Guru Tahap 2 -->
+                <div id="guru-tahap-2" class="bg-gradient-to-r from-oceanLight/90 via-white to-tealLight/90 rounded-[2rem] p-5 sm:p-6 border-2 border-sky-200 shadow-md flex flex-col justify-between gap-4 kawaii-card">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-oceanBlue to-tealPrimary text-white text-xl flex items-center justify-center shadow-md shrink-0">
+                            👩‍🏫
+                        </div>
+                        <div>
+                            <span class="inline-block bg-sunnyYellow text-inkDark font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase mb-1">
+                                ✨ Direktori Pendidik
+                            </span>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-inkDark leading-snug">
+                                Barisan Guru Tahap 2 (Tahun 4–6)
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Koleksi gambar & profil penuh Barisan Guru Tahap 2.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1lqmmDPACWdHdew5KI1pjxlh3Dv0lCx2k?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-bubbly w-full justify-center bg-gradient-to-r from-oceanBlue to-tealPrimary text-white font-display font-bold text-xs px-5 py-3 rounded-full inline-flex items-center gap-2">
+                        <span>📂</span> <span>Guru Tahap 2 ↗</span>
+                    </a>
+                </div>
+
+                <!-- Barisan AKP -->
+                <div id="barisan-akp" class="bg-gradient-to-r from-purple-100/90 via-white to-coralLight/80 rounded-[2rem] p-5 sm:p-6 border-2 border-purple-200 shadow-md flex flex-col justify-between gap-4 kawaii-card">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-rose-500 text-white text-xl flex items-center justify-center shadow-md shrink-0">
+                            💼
+                        </div>
+                        <div>
+                            <span class="inline-block bg-purple-600 text-white font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase mb-1">
+                                ✨ Sokongan Sekolah
+                            </span>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-inkDark leading-snug">
+                                Barisan AKP
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Koleksi gambar & profil penuh Anggota Kumpulan Pelaksana (AKP).
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1ceGBhegThI7p0Y5CvE9LqehYRwDPVBJX?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-bubbly w-full justify-center bg-gradient-to-r from-purple-500 to-rose-500 text-white font-display font-bold text-xs px-5 py-3 rounded-full inline-flex items-center gap-2">
+                        <span>📂</span> <span>Barisan AKP ↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST NEWS & ANNOUNCEMENTS SECTION -->
+    <section id="news" class="py-14 sm:py-20 bg-white/75 backdrop-blur-sm rounded-[3rem] sm:rounded-[4rem] mx-2 sm:mx-6 my-4 border-2 border-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span data-i18n="newsBadge" class="inline-flex items-center gap-1.5 bg-coralLight text-rose-600 font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                    <span>📣</span> INFO TERKINI SEKOLAH
+                </span>
+                <h2 data-i18n="newsHeading" class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Berita Ceria & Pengumuman Penting 🎈
+                </h2>
+                <p data-i18n="newsSub" class="text-slate-600 text-sm sm:text-base mt-2">
+                    Ikuti perkembangan aktiviti menarik murid-murid serta hebahan rasmi buat ibu bapa dan penjaga.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left 8 Cols: Latest News Cards -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-xl text-tealPrimary flex items-center gap-2">
+                            <span>📰</span> Berita & Aktiviti Terbaru
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-400">Dikemaskini Minggu Ini</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- News Card 1 -->
+                        <article class="bg-white rounded-[2rem] border-2 border-teal-100 shadow-md overflow-hidden flex flex-col kawaii-card">
+                            <div class="h-44 bg-gradient-to-br from-tealLight via-emerald-100 to-sky-100 p-5 flex items-center justify-center relative">
+                                <span class="absolute top-3 left-3 bg-tealPrimary text-white font-display font-bold text-[11px] px-3 py-1 rounded-full">
+                                    🏅 Sukan & Kokurikulum
+                                </span>
+                                <span class="text-6xl animate-float">🏃‍♂️🎉</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 mb-1">📅 10 Disember 2026</div>
+                                    <h4 class="font-display font-bold text-lg text-inkDark leading-snug mb-2">
+                                        Kejohanan Sukan Tahunan Ceria Meriah di Padang Tuaran!
+                                    </h4>
+                                    <p class="text-slate-600 text-sm line-clamp-3">
+                                        Rumah Biru muncul juara keseluruhan dalam acara perbarisan kreatif dan sukaneka yang disertai oleh semua murid Tahun 1 hingga Tahun 6.
+                                    </p>
+                                </div>
+                                <button onclick="openInfoModal('Kejohanan Sukan Tahunan SK Lok Yuk Telipok', 'Kejohanan Sukan Tahunan kali ke-52 telah berlangsung dengan penuh warna-warni! Acara dimulakan dengan perbarisan lintas hormat bertemakan alam sekitar Sabah, diikuti acara balapan, lompat jauh, dan sukaneka ibu bapa bersama guru. Tahniah kepada semua pemenang!')" class="btn-bubbly w-full bg-tealLight hover:bg-tealPrimary text-tealPrimary hover:text-white font-display font-bold text-xs py-3 rounded-full text-center">
+                                    Baca Selanjutnya ✨
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- News Card 2 -->
+                        <article class="bg-white rounded-[2rem] border-2 border-sky-100 shadow-md overflow-hidden flex flex-col kawaii-card">
+                            <div class="h-44 bg-gradient-to-br from-oceanLight via-indigo-100 to-amber-100 p-5 flex items-center justify-center relative">
+                                <span class="absolute top-3 left-3 bg-oceanBlue text-white font-display font-bold text-[11px] px-3 py-1 rounded-full">
+                                    🤖 Inovasi & STEM
+                                </span>
+                                <span class="text-6xl animate-float-reverse">🚀🔬</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 mb-1">📅 02 Disember 2026</div>
+                                    <h4 class="font-display font-bold text-lg text-inkDark leading-snug mb-2">
+                                        Karnival STEM & Robotik Cilik Memukau Pengunjung
+                                    </h4>
+                                    <p class="text-slate-600 text-sm line-clamp-3">
+                                        Murid-murid mempamerkan projek kereta solar mini, roket air, serta eksperimen sains interaktif yang sangat kreatif!
+                                    </p>
+                                </div>
+                                <button onclick="openInfoModal('Karnival STEM & Robotik Cilik 2026', 'Kelab STEM SK Lok Yuk Telipok berjaya menganjurkan Karnival Sains & Teknologi Peringkat Sekolah. Sebanyak 18 reruai pameran hasil ciptaan murid dipamerkan, termasuk projek pengairan pintar mini dan pertandingan roket air terbuka.')" class="btn-bubbly w-full bg-oceanLight hover:bg-oceanBlue text-oceanBlue hover:text-white font-display font-bold text-xs py-3 rounded-full text-center">
+                                    Baca Selanjutnya 🚀
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- News Card 3 -->
+                        <article class="bg-white rounded-[2rem] border-2 border-amber-100 shadow-md overflow-hidden flex flex-col kawaii-card">
+                            <div class="h-44 bg-gradient-to-br from-sunnyLight via-orange-100 to-rose-100 p-5 flex items-center justify-center relative">
+                                <span class="absolute top-3 left-3 bg-amber-500 text-white font-display font-bold text-[11px] px-3 py-1 rounded-full">
+                                    📖 Program NILAM
+                                </span>
+                                <span class="text-6xl animate-float">📚🦉</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 mb-1">📅 24 November 2026</div>
+                                    <h4 class="font-display font-bold text-lg text-inkDark leading-snug mb-2">
+                                        Anugerah Tokoh Pembaca Cilik & Sudut Bacaan Baharu
+                                    </h4>
+                                    <p class="text-slate-600 text-sm line-clamp-3">
+                                        Pusat Sumber Sekolah kini tampil dengan wajah baharu yang lebih santai, berwarna-warni, dan dilengkapi lebih 500 buku cerita baharu.
+                                    </p>
+                                </div>
+                                <button onclick="openInfoModal('Anugerah Tokoh Pembaca Cilik NILAM', 'Seramai 25 orang murid menerima Anugerah Bintang NILAM selepas berjaya membaca melebihi 150 buah buku sepanjang tahun ini. Pusat Sumber Sekolah juga kini mempunyai sudut bacaan santai bertemakan taman pelangi!')" class="btn-bubbly w-full bg-sunnyLight hover:bg-sunnyYellow text-amber-800 hover:text-inkDark font-display font-bold text-xs py-3 rounded-full text-center">
+                                    Baca Selanjutnya 📖
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- News Card 4 -->
+                        <article class="bg-white rounded-[2rem] border-2 border-rose-100 shadow-md overflow-hidden flex flex-col kawaii-card">
+                            <div class="h-44 bg-gradient-to-br from-coralLight via-pink-100 to-teal-100 p-5 flex items-center justify-center relative">
+                                <span class="absolute top-3 left-3 bg-coralPop text-white font-display font-bold text-[11px] px-3 py-1 rounded-full">
+                                    🤝 PIBG & Komuniti
+                                </span>
+                                <span class="text-6xl animate-float-reverse">🌻🏡</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 mb-1">📅 15 November 2026</div>
+                                    <h4 class="font-display font-bold text-lg text-inkDark leading-snug mb-2">
+                                        Gotong-Royong Perdana Taman Herba & Mural Ceria
+                                    </h4>
+                                    <p class="text-slate-600 text-sm line-clamp-3">
+                                        Terima kasih kepada semua ibu bapa PIBG yang berganding bahu menceriakan dinding sekolah dengan lukisan mural yang comel!
+                                    </p>
+                                </div>
+                                <button onclick="openInfoModal('Gotong-Royong Perdana Taman Herba & Mural', 'Kerjasama luar biasa antara guru dan ibu bapa PIBG berjaya menghasilkan 6 lukisan mural bertemakan flora Sabah dan nilai murni di sekitar laluan utama blok akademik.')" class="btn-bubbly w-full bg-coralLight hover:bg-coralPop text-rose-600 hover:text-white font-display font-bold text-xs py-3 rounded-full text-center">
+                                    Baca Selanjutnya 💖
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Right 4 Cols: Cute Noticeboard / Announcements -->
+                <div class="lg:col-span-4">
+                    <div class="bg-gradient-to-b from-sunnyLight/90 to-amber-50 rounded-[2.5rem] p-6 sm:p-7 border-2 border-amber-200 shadow-lg sticky top-24">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-display font-bold text-xl text-inkDark flex items-center gap-2">
+                                <span>📌</span> Papan Kenyataan
+                            </h3>
+                            <span class="bg-coralPop text-white font-display font-bold text-[10px] px-2.5 py-1 rounded-full uppercase">Penting</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Notice Item 1 -->
+                            <div onclick="openInfoModal('Pengesahan Penempatan Tahun 1 (2027)', 'Ibu bapa diminta membuat pengesahan penempatan murid Tahun 1 melalui sistem idMe KPM sebelum 30 Disember 2026. Sila bawa salinan sijil lahir dan bil utiliti semasa hari orientasi.')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-amber-100 hover:border-tealPrimary transition group">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-tealPrimary mb-1">
+                                    <span>🎒 PENDAFTARAN</span>
+                                    <span>15 Dis 2026</span>
+                                </div>
+                                <h4 class="font-display font-bold text-sm text-inkDark group-hover:text-tealPrimary transition">
+                                    Pengesahan Penempatan Tahun 1 Sesi 2027
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1">Klik untuk semak dokumen yang perlu dibawa semasa hari orientasi.</p>
+                            </div>
+
+                            <!-- Notice Item 2 -->
+                            <div onclick="openInfoModal('Jadual Cuti Akhir Persekolahan', 'Cuti akhir persekolahan akan bermula pada 20 Disember 2026 hingga 11 Januari 2027. Selamat bercuti bersama keluarga tersayang dan jaga keselamatan diri!')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-amber-100 hover:border-oceanBlue transition group">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-oceanBlue mb-1">
+                                    <span>🗓️ TAKWIM</span>
+                                    <span>12 Dis 2026</span>
+                                </div>
+                                <h4 class="font-display font-bold text-sm text-inkDark group-hover:text-oceanBlue transition">
+                                    Makluman Cuti Akhir Persekolahan
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1">Tarikh mula cuti dan tarikh pembukaan semula sesi baharu.</p>
+                            </div>
+
+                            <!-- Notice Item 3 -->
+                            <div onclick="openInfoModal('Hari Apresiasi Kecemerlangan Murid', 'Majlis Hari Apresiasi akan diadakan di Dewan Mini SK Lok Yuk Telipok pada jam 8.00 pagi. Ibu bapa penerima anugerah dijemput hadir dengan pakaian sopan.')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-amber-100 hover:border-coralPop transition group">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-rose-500 mb-1">
+                                    <span>🏆 MAJLIS RASMI</span>
+                                    <span>08 Dis 2026</span>
+                                </div>
+                                <h4 class="font-display font-bold text-sm text-inkDark group-hover:text-rose-500 transition">
+                                    Hari Apresiasi & Penyampaian Hadiah
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1">Senarai penerima anugerah akademik dan kokurikulum.</p>
+                            </div>
+
+                            <!-- Notice Item 4 -->
+                            <div onclick="openInfoModal('Kempen Bawa Bekal Sihat & Botol Air', 'Bagi menyokong amalan pemakanan sihat dan kelestarian alam, murid digalakkan membawa botol air guna semula dan bekal makanan berkhasiat dari rumah.')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-amber-100 hover:border-tealPrimary transition group">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-emerald-600 mb-1">
+                                    <span>🍎 KESIHATAN</span>
+                                    <span>01 Dis 2026</span>
+                                </div>
+                                <h4 class="font-display font-bold text-sm text-inkDark group-hover:text-emerald-600 transition">
+                                    Kempen Bekal Sihat & Sekolah Hijau
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1">Panduan pemakanan seimbang untuk anak-anak sekolah rendah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMIC & CO-CURRICULAR PROGRAMS SECTION (With Interactive Filter Tabs) -->
+    <section id="programs" class="py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span data-i18n="progBadge" class="inline-flex items-center gap-1.5 bg-oceanLight text-oceanBlue font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                    <span>🌈</span> PEMBELAJARAN MENYERONOKKAN
+                </span>
+                <h2 data-i18n="progHeading" class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Program Akademik & Kokurikulum 🎨
+                </h2>
+                <p data-i18n="progSub" class="text-slate-600 text-sm sm:text-base mt-2">
+                    Mencungkil bakat setiap murid melalui aktiviti bilik darjah yang kreatif, sukan, dan pembangunan sahsiah.
+                </p>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+                    <button onclick="filterPrograms('all')" id="tab-all" data-i18n="tabAll" class="prog-tab active bg-tealPrimary text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition">
+                        ✨ Semua Program
+                    </button>
+                    <button onclick="filterPrograms('akademik')" id="tab-akademik" data-i18n="tabAcad" class="prog-tab bg-white text-slate-600 hover:bg-oceanLight font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition">
+                        📚 Akademik & STEM
+                    </button>
+                    <button onclick="filterPrograms('kokurikulum')" id="tab-kokurikulum" data-i18n="tabCocur" class="prog-tab bg-white text-slate-600 hover:bg-sunnyLight font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition">
+                        ⚽ Kokurikulum & Sukan
+                    </button>
+                    <button onclick="filterPrograms('hem')" id="tab-hem" data-i18n="tabHem" class="prog-tab bg-white text-slate-600 hover:bg-coralLight font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition">
+                        💖 Sahsiah & Kebajikan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Program Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="programGrid">
+                
+                <!-- Card 1: Akademik -->
+                <div data-category="akademik" class="program-card bg-white rounded-[2.2rem] p-7 border-2 border-teal-100 shadow-lg kawaii-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tealLight text-3xl flex items-center justify-center mb-5 shadow-inner">
+                            💻
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-tealPrimary">Kurikulum Digital</span>
+                        <h3 class="font-display font-bold text-xl text-inkDark mt-1 mb-2">Kelas Pintar & DELIMa KPM</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Pembelajaran interaktif menggunakan papan pintar, kuiz digital beranimasi, dan modul DELIMa bagi merangsang minat murid.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400">Tahun 1 – Tahun 6</span>
+                        <button onclick="openInfoModal('Kelas Pintar & DELIMa KPM', 'Setiap bilik darjah dilengkapi kemudahan ICT bagi menyokong Pembelajaran Abad Ke-21 (PAK21) supaya topik Sains, Matematik dan Bahasa menjadi lebih visual dan mudah difahami.')" class="text-tealPrimary font-display font-bold text-xs hover:underline">
+                            Info Lanjut →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Akademik -->
+                <div data-category="akademik" class="program-card bg-white rounded-[2.2rem] p-7 border-2 border-sky-100 shadow-lg kawaii-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-oceanLight text-3xl flex items-center justify-center mb-5 shadow-inner">
+                            🧪
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-oceanBlue">Inovasi Cilik</span>
+                        <h3 class="font-display font-bold text-xl text-inkDark mt-1 mb-2">Kelab STEM & Eksperimen</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Meneroka dunia sains dan matematik melalui projek praktikal, pengekodan asas (coding), dan pertandingan inovasi peringkat daerah.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400">Setiap Rabu</span>
+                        <button onclick="openInfoModal('Kelab STEM & Eksperimen', 'Murid dilatih berfikir secara kritis dan kreatif melalui aktiviti hands-on seperti membina jambatan struktur, pengekodan blok Scratch, dan eksperimen mesra alam.')" class="text-oceanBlue font-display font-bold text-xs hover:underline">
+                            Info Lanjut →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Kokurikulum -->
+                <div data-category="kokurikulum" class="program-card bg-white rounded-[2.2rem] p-7 border-2 border-amber-100 shadow-lg kawaii-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sunnyLight text-3xl flex items-center justify-center mb-5 shadow-inner">
+                            ⛺
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Unit Beruniform</span>
+                        <h3 class="font-display font-bold text-xl text-inkDark mt-1 mb-2">Pengakap, TKRS & Puteri Islam</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Membina jati diri, kepimpinan, dan semangat berpasukan melalui perkhemahan tahunan, kawad kaki, serta kemahiran ikatan.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400">Tahap 2 (Thn 4–6)</span>
+                        <button onclick="openInfoModal('Unit Beruniform Sekolah', 'Aktiviti unit beruniform memupuk disiplin tinggi, kerjasama, dan kemahiran ikhtiar hidup dalam suasana yang menyeronokkan.')" class="text-amber-600 font-display font-bold text-xs hover:underline">
+                            Info Lanjut →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Kokurikulum -->
+                <div data-category="kokurikulum" class="program-card bg-white rounded-[2.2rem] p-7 border-2 border-rose-100 shadow-lg kawaii-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-coralLight text-3xl flex items-center justify-center mb-5 shadow-inner">
+                            🏸
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Sukan & Permainan</span>
+                        <h3 class="font-display font-bold text-xl text-inkDark mt-1 mb-2">1Murid 1Sukan (1M1S)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Badminton, bola sepak, bola jaring, dan olahraga bagi memastikan setiap murid aktif, cergas, dan sihat sepanjang tahun.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400">Padang & Gelanggang</span>
+                        <button onclick="openInfoModal('Program 1Murid 1Sukan', 'Setiap murid berpeluang menyertai kelab sukan pilihan mereka dengan bimbingan guru penasihat terlatih untuk mencungkil bakat atlet muda Tuaran.')" class="text-rose-500 font-display font-bold text-xs hover:underline">
+                            Info Lanjut →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5: HEM -->
+                <div data-category="hem" class="program-card bg-white rounded-[2.2rem] p-7 border-2 border-teal-100 shadow-lg kawaii-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tealLight text-3xl flex items-center justify-center mb-5 shadow-inner">
+                            😊
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-tealPrimary">Sekolahku SEJAHTERA</span>
+                        <h3 class="font-display font-bold text-xl text-inkDark mt-1 mb-2">Program Guru Penyayang & 3K</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Sambutan hari lahir murid, sapaan mesra di pintu pagar setiap pagi, serta penjagaan kebersihan, kesihatan, dan keselamatan.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400">Setiap Hari</span>
+                        <button onclick="openInfoModal('Program Guru Penyayang & 3K', 'Kami memastikan setiap murid berasa dihargai, selamat, dan disayangi sejak melangkah masuk ke pintu pagar sekolah setiap pagi.')" class="text-tealPrimary font-display font-bold text-xs hover:underline">
+                            Info Lanjut →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6: Akademik / Seni -->
+                <div data-category="akademik" class="program-card bg-white rounded-[2.2rem] p-7 border-2 border-sky-100 shadow-lg kawaii-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-oceanLight text-3xl flex items-center justify-center mb-5 shadow-inner">
+                            🎭
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-oceanBlue">Kesenian & Bahasa</span>
+                        <h3 class="font-display font-bold text-xl text-inkDark mt-1 mb-2">Kelab Kebudayaan, Muzik & Pidato</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Mengasah keyakinan diri melalui tarian tradisional Sabah, koir ceria, bercerita, dan pertandingan pidato Bahasa Melayu & Inggeris.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400">Bakat & Kreativiti</span>
+                        <button onclick="openInfoModal('Kelab Kebudayaan, Muzik & Pidato', 'Platform terbaik untuk murid membina keyakinan berucap di khalayak ramai serta menghargai warisan seni budaya berbilang kaum di Sabah.')" class="text-oceanBlue font-display font-bold text-xs hover:underline">
+                            Info Lanjut →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHOOL GALLERY SECTION (Interactive Lightbox Modal) -->
+    <section id="gallery" class="py-14 sm:py-20 bg-gradient-to-br from-tealLight/70 via-oceanLight/70 to-sunnyLight/60 rounded-[3rem] sm:rounded-[4rem] mx-2 sm:mx-6 border-2 border-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span data-i18n="galBadge" class="inline-flex items-center gap-1.5 bg-white text-tealPrimary font-display font-bold text-xs px-4 py-1.5 rounded-full shadow-sm mb-3">
+                    <span>📸</span> MEMORI INDAH BERSAMA
+                </span>
+                <h2 data-i18n="galHeading" class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Galeri Ceria SK Lok Yuk Telipok ✨
+                </h2>
+                <p data-i18n="galSub" class="text-slate-600 text-sm sm:text-base mt-2">
+                    Klik mana-mana kad galeri untuk melihat paparan penuh detik-detik manis warga sekolah kita!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Gallery Item 1 -->
+                <div onclick="openGalleryModal('Suasana Hari Pertama Persekolahan', 'Wajah-wajah ceria murid Tahun 1 disambut mesra oleh guru-guru dengan belon berwarna-warni di perkarangan sekolah.', '🎒', 'from-teal-400 to-emerald-500')" class="cursor-pointer group bg-white p-3.5 rounded-[2rem] shadow-lg kawaii-card">
+                    <div class="h-48 rounded-[1.5rem] bg-gradient-to-br from-teal-400 to-emerald-500 flex flex-col items-center justify-center text-white relative overflow-hidden">
+                        <span class="text-6xl group-hover:scale-125 transition-transform duration-300">🎒</span>
+                        <span class="mt-2 font-display font-semibold text-xs bg-white/25 px-3 py-1 rounded-full">Klik Zum</span>
+                    </div>
+                    <div class="pt-3 px-1">
+                        <h4 class="font-display font-bold text-base text-inkDark group-hover:text-tealPrimary transition">Hari Pertama Ceria</h4>
+                        <p class="text-xs text-slate-500">Sambutan murid baharu Tahun 1</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div onclick="openGalleryModal('Sambutan Hari Kebangsaan & Hari Malaysia', 'Murid-murid berpakaian tradisional etnik Sabah dan mengibarkan Jalur Gemilang dengan penuh semangat patriotik.', '🇲🇾', 'from-sky-400 to-blue-600')" class="cursor-pointer group bg-white p-3.5 rounded-[2rem] shadow-lg kawaii-card">
+                    <div class="h-48 rounded-[1.5rem] bg-gradient-to-br from-sky-400 to-blue-600 flex flex-col items-center justify-center text-white relative overflow-hidden">
+                        <span class="text-6xl group-hover:scale-125 transition-transform duration-300">🇲🇾</span>
+                        <span class="mt-2 font-display font-semibold text-xs bg-white/25 px-3 py-1 rounded-full">Klik Zum</span>
+                    </div>
+                    <div class="pt-3 px-1">
+                        <h4 class="font-display font-bold text-base text-inkDark group-hover:text-oceanBlue transition">Bulan Kebangsaan</h4>
+                        <p class="text-xs text-slate-500">Peragaan busana tradisional Sabah</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div onclick="openGalleryModal('Bengkel Seni & Kreativiti Cilik', 'Murid mengekspresikan imaginasi mereka melalui aktiviti mewarna mural dan kraf tangan kitar semula.', '🎨', 'from-amber-400 to-orange-500')" class="cursor-pointer group bg-white p-3.5 rounded-[2rem] shadow-lg kawaii-card">
+                    <div class="h-48 rounded-[1.5rem] bg-gradient-to-br from-amber-400 to-orange-500 flex flex-col items-center justify-center text-white relative overflow-hidden">
+                        <span class="text-6xl group-hover:scale-125 transition-transform duration-300">🎨</span>
+                        <span class="mt-2 font-display font-semibold text-xs bg-white/25 px-3 py-1 rounded-full">Klik Zum</span>
+                    </div>
+                    <div class="pt-3 px-1">
+                        <h4 class="font-display font-bold text-base text-inkDark group-hover:text-amber-600 transition">Bengkel Seni Cilik</h4>
+                        <p class="text-xs text-slate-500">Kreativiti & kraf tangan murid</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div onclick="openGalleryModal('Sambutan Hari Guru Penuh Kasih', 'Persembahan istimewa murid-murid sebagai tanda penghargaan kepada guru-guru tersayang.', '💐', 'from-rose-400 to-pink-600')" class="cursor-pointer group bg-white p-3.5 rounded-[2rem] shadow-lg kawaii-card">
+                    <div class="h-48 rounded-[1.5rem] bg-gradient-to-br from-rose-400 to-pink-600 flex flex-col items-center justify-center text-white relative overflow-hidden">
+                        <span class="text-6xl group-hover:scale-125 transition-transform duration-300">💐</span>
+                        <span class="mt-2 font-display font-semibold text-xs bg-white/25 px-3 py-1 rounded-full">Klik Zum</span>
+                    </div>
+                    <div class="pt-3 px-1">
+                        <h4 class="font-display font-bold text-base text-inkDark group-hover:text-rose-500 transition">Sambutan Hari Guru</h4>
+                        <p class="text-xs text-slate-500">Terima kasih cikgu-cikgu hebat!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK LINKS (PAUTAN PANTAS KPM, IBU BAPA & MURID) -->
+    <section id="quicklinks" class="py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span data-i18n="qlBadge" class="inline-flex items-center gap-1.5 bg-sunnyLight text-amber-800 font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                    <span>⚡</span> AKSES MUDAH & CEPAT
+                </span>
+                <h2 data-i18n="qlHeading" class="font-display font-bold text-3xl sm:text-4xl text-inkDark">
+                    Pautan Pantas Warga Sekolah 🚀
+                </h2>
+                <p data-i18n="qlSub" class="text-slate-600 text-sm sm:text-base mt-2">
+                    Portal rasmi Kementerian Pendidikan Malaysia (KPM) untuk kegunaan guru, ibu bapa, dan murid.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <a href="https://delima.edu.my" target="_blank" rel="noopener noreferrer" class="bg-white rounded-3xl p-5 border-2 border-teal-100 hover:border-tealPrimary shadow-md text-center kawaii-card group">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-tealLight text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">🎓</div>
+                    <div class="font-display font-bold text-sm text-inkDark">DELIMa KPM</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Pembelajaran Digital</div>
+                </a>
+
+                <a href="https://idme.moe.gov.my" target="_blank" rel="noopener noreferrer" class="bg-white rounded-3xl p-5 border-2 border-sky-100 hover:border-oceanBlue shadow-md text-center kawaii-card group">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-oceanLight text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">🪪</div>
+                    <div class="font-display font-bold text-sm text-inkDark">Sistem idMe</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Pendaftaran & PBD</div>
+                </a>
+
+                <a href="https://hrmis2.eghrmis.gov.my" target="_blank" rel="noopener noreferrer" class="bg-white rounded-3xl p-5 border-2 border-rose-100 hover:border-coralPop shadow-md text-center kawaii-card group">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-coralLight text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">👩‍💼</div>
+                    <div class="font-display font-bold text-sm text-inkDark">HRMIS 2.0</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Portal Staf & Guru</div>
+                </a>
+
+                <button onclick="openInfoModal('Borang Aduan & Cadangan Mesra PIBG', 'Ibu bapa boleh menyalurkan sebarang cadangan penambahbaikan atau pertanyaan terus kepada pihak pentadbiran sekolah melalui borang maklum balas di bahagian Hubungi Kami di bawah.')" class="bg-white rounded-3xl p-5 border-2 border-sky-100 hover:border-oceanBlue shadow-md text-center kawaii-card group">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-oceanLight text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">💬</div>
+                    <div class="font-display font-bold text-sm text-inkDark">e-Maklum Balas</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Suara Ibu Bapa</div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT INFORMATION SECTION -->
+    <section id="contact" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-[2.8rem] p-6 sm:p-10 lg:p-12 shadow-xl shadow-teal-900/5 border-2 border-teal-100">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Contact Details -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span data-i18n="conBadge" class="inline-flex items-center gap-1.5 bg-tealLight text-tealPrimary font-display font-bold text-xs px-4 py-1.5 rounded-full mb-3">
+                                <span>💌</span> HUBUNGI KAMI
+                            </span>
+                            <h2 data-i18n="conHeading" class="font-display font-bold text-2xl sm:text-3xl text-inkDark">
+                                Kami Sedia Membantu Anda! 😊
+                            </h2>
+                            <p data-i18n="conSub" class="text-slate-600 text-sm mt-2">
+                                Ada pertanyaan mengenai pendaftaran murid, aktiviti sekolah, atau urusan pentadbiran? Hubungi kami bila-bila masa!
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-tealLight/40">
+                                <span class="w-10 h-10 rounded-2xl bg-tealPrimary text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </span>
+                                <div>
+                                    <div data-i18n="conAddrLabel" class="font-display font-bold text-sm text-inkDark">Alamat Sekolah</div>
+                                    <div class="text-xs sm:text-sm text-slate-600">SK Lok Yuk Telipok, Peti Surat 176, 89208 Tuaran, Sabah, Malaysia.</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-oceanLight/50">
+                                <span class="w-10 h-10 rounded-2xl bg-oceanBlue text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+                                <div>
+                                    <div data-i18n="conPhoneLabel" class="font-display font-bold text-sm text-inkDark">Telefon, Faks & E-mel Rasmi</div>
+                                    <div class="text-xs sm:text-sm text-slate-600">Tel: 088-491045 | Fax: 088-491045<br>E-mel: xca4351@moe.edu.my</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-sunnyLight/60">
+                                <span class="w-10 h-10 rounded-2xl bg-sunnyYellow text-inkDark flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </span>
+                                <div>
+                                    <div data-i18n="conHoursLabel" class="font-display font-bold text-sm text-inkDark">Waktu Operasi Pejabat</div>
+                                    <div data-i18n="conHoursVal" class="text-xs sm:text-sm text-slate-600">Isnin – Khamis: 7.00 pagi – 4.30 petang<br>Jumaat: 7.00 pagi – 11.45 pagi & 2.00 – 4.30 petang</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Friendly Contact Form -->
+                    <div class="lg:col-span-7 bg-gradient-to-br from-tealLight/50 via-oceanLight/40 to-sunnyLight/40 rounded-[2.2rem] p-6 sm:p-8 border-2 border-white">
+                        <h3 class="font-display font-bold text-xl text-inkDark mb-4 flex items-center gap-2">
+                            <span>✉️</span> <span data-i18n="formTitle">Hantar Mesej Pantas</span>
+                        </h3>
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label data-i18n="formNameLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">Nama Penuh Anda *</label>
+                                    <input type="text" required placeholder="Cth: Puan Siti Aminah" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label data-i18n="formContactLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">No. Telefon / E-mel *</label>
+                                    <input type="text" required placeholder="Cth: 012-3456789" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label data-i18n="formCatLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">Kategori Pertanyaan</label>
+                                <select class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm">
+                                    <option data-i18n="optReg">🎒 Pendaftaran & Pertukaran Murid</option>
+                                    <option data-i18n="optAcad">📚 Akademik & Kurikulum</option>
+                                    <option data-i18n="optSport">⚽ Kokurikulum & Sukan</option>
+                                    <option data-i18n="optPibg">🤝 Cadangan PIBG & Komuniti</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label data-i18n="formMsgLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">Mesej Anda *</label>
+                                <textarea rows="3" required placeholder="Tulis pertanyaan atau ucapan anda di sini..." class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-bubbly w-full sm:w-auto bg-gradient-to-r from-tealPrimary to-oceanBlue text-white font-display font-bold text-sm px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+                                <span>🚀</span> <span data-i18n="formSubmit">Hantar Mesej Sekarang</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLOURFUL CHEERFUL FOOTER -->
+    <footer class="mt-10 bg-gradient-to-r from-tealPrimary via-oceanBlue to-turquoise text-white rounded-t-[3rem] pt-14 pb-8 px-4 sm:px-6 relative overflow-hidden">
+        <!-- Decorative Circles -->
+        <div class="absolute top-6 right-10 text-4xl opacity-20 pointer-events-none">🌟</div>
+        <div class="absolute bottom-10 left-8 text-4xl opacity-20 pointer-events-none">📚</div>
+
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/20">
+                
+                <!-- Brand Column -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                            <img src="https://drive.google.com/thumbnail?id=1LPnF39TTmBpbdqF49zS-d8dIX28O1-tG&sz=w256" 
+                                 alt="Logo Rasmi SK Lok Yuk Telipok" 
+                                 class="w-full h-full object-contain rounded-xl"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120/0D9488/FFFFFF?text=SKLYT';">
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-lg leading-tight">SK LOK YUK TELIPOK</div>
+                            <div class="text-xs text-teal-100">Tuaran, Sabah (XCA4351)</div>
+                        </div>
+                    </div>
+                    <p class="text-teal-50 text-xs sm:text-sm leading-relaxed">
+                        Melahirkan generasi murid yang ceria, berilmu, kreatif, dan berakhlak mulia dalam persekitaran sekolah yang penyayang.
+                    </p>
+                    <!-- Social Media Pill Icons -->
+                    <div class="flex items-center gap-2.5 pt-2">
+                        <a href="#contact" aria-label="Facebook Sekolah" class="w-9 h-9 rounded-full bg-white/20 hover:bg-sunnyYellow hover:text-inkDark flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#contact" aria-label="YouTube Sekolah" class="w-9 h-9 rounded-full bg-white/20 hover:bg-coralPop hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                        <a href="#contact" aria-label="Instagram Sekolah" class="w-9 h-9 rounded-full bg-white/20 hover:bg-sunnyYellow hover:text-inkDark flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Nav -->
+                <div>
+                    <h4 class="font-display font-bold text-base mb-4 text-sunnyYellow">Navigasi Pantas</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-teal-50">
+                        <li><a href="#home" class="hover:text-sunnyYellow transition">🏠 Laman Utama</a></li>
+                        <li><a href="#welcome" class="hover:text-sunnyYellow transition">👋 Kata Aluan Guru Besar</a></li>
+                        <li><a href="#profile" class="hover:text-sunnyYellow transition">🌟 Visi, Misi & Profil</a></li>
+                        <li><a href="#admin-chart" class="hover:text-sunnyYellow transition">👑 Carta Barisan Pentadbir</a></li>
+                        <li><a href="#ketua-panitia" class="hover:text-sunnyYellow transition">📖 Barisan Ketua Panitia</a></li>
+                        <li><a href="#guru-prasekolah" class="hover:text-sunnyYellow transition">🌈 Barisan Guru Prasekolah</a></li>
+                        <li><a href="#guru-tahap-1" class="hover:text-sunnyYellow transition">🧸 Barisan Guru Tahap 1</a></li>
+                        <li><a href="#guru-tahap-2" class="hover:text-sunnyYellow transition">👩‍🏫 Barisan Guru Tahap 2</a></li>
+                        <li><a href="#barisan-akp" class="hover:text-sunnyYellow transition">💼 Barisan AKP</a></li>
+                        <li><a href="#school-song" class="hover:text-sunnyYellow transition">🎵 Lagu Sekolah</a></li>
+                        <li><a href="#logo-meaning" class="hover:text-sunnyYellow transition">🛡️ Maksud Logo Sekolah</a></li>
+                        <li><a href="#history" class="hover:text-sunnyYellow transition">📜 Sejarah & Latar Belakang</a></li>
+                        <li><a href="#news" class="hover:text-sunnyYellow transition">📰 Berita & Pengumuman</a></li>
+                        <li><a href="#gallery" class="hover:text-sunnyYellow transition">🎨 Galeri Aktiviti</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs -->
+                <div>
+                    <h4 class="font-display font-bold text-base mb-4 text-sunnyYellow">Program Utama</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-teal-50">
+                        <li><a href="#programs" class="hover:text-sunnyYellow transition">💻 Kelas Pintar & DELIMa</a></li>
+                        <li><a href="#programs" class="hover:text-sunnyYellow transition">🧪 Kelab STEM & Inovasi</a></li>
+                        <li><a href="#programs" class="hover:text-sunnyYellow transition">⚽ Sukan & Kokurikulum</a></li>
+                        <li><a href="#programs" class="hover:text-sunnyYellow transition">💖 Sekolahku SEJAHTERA</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Summary -->
+                <div>
+                    <h4 class="font-display font-bold text-base mb-4 text-sunnyYellow">Hubungi Sekolah</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-teal-50">
+                        <li class="flex items-start gap-2">
+                            <span>📍</span>
+                            <span>Peti Surat 176, 89208 Tuaran, Sabah</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span>📞</span>
+                            <span>Tel / Fax: 088-491045</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span>✉️</span>
+                            <span>xca4351@moe.edu.my</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-teal-100">
+                <p>© 2026 Hak Cipta Terpelihara — SK Lok Yuk Telipok, Tuaran, Sabah.</p>
+                <p class="bg-white/15 px-3.5 py-1 rounded-full">Direka dengan 💖 untuk Warga Sekolah Ceria</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SEARCH MODAL -->
+    <div id="searchModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border-4 border-tealLight relative">
+            <button onclick="toggleSearchModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-coralLight text-rose-600 hover:bg-coralPop hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-display font-bold text-xl text-inkDark mb-2 flex items-center gap-2">
+                <span>🔍</span> Carian Pantas Laman Web
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Taip kata kunci seperti <em>Sukan, Tahun 1, STEM, DELIMa,</em> atau <em>Hubungi</em>.</p>
+            <input type="text" id="searchInput" oninput="performSearch(this.value)" placeholder="Apa yang anda cari hari ini?..." class="w-full px-4 py-3.5 rounded-2xl bg-tealLight/40 border-2 border-tealPrimary focus:outline-none text-sm font-medium">
+            <div id="searchResults" class="mt-4 space-y-2 max-h-60 overflow-y-auto">
+                <div class="text-xs text-slate-400 text-center py-4">Masukkan kata kunci di atas untuk melihat pautan berkaitan ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE INFO / DETAIL MODAL -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] max-w-lg w-full p-7 sm:p-8 shadow-2xl border-4 border-sunnyLight relative text-center sm:text-left">
+            <button onclick="closeInfoModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-coralPop hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="infoModalBadge" class="inline-flex items-center gap-1.5 bg-tealLight text-tealPrimary font-display font-bold text-xs px-3.5 py-1 rounded-full mb-3">
+                ✨ Info Rasmi Sekolah
+            </div>
+            <h3 id="infoModalTitle" class="font-display font-bold text-xl sm:text-2xl text-inkDark mb-3">Tajuk Maklumat</h3>
+            <p id="infoModalBody" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Kandungan maklumat.</p>
+            <div class="flex justify-end">
+                <button onclick="closeInfoModal()" class="btn-bubbly bg-tealPrimary text-white font-display font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full">
+                    Tutup Paparan 👍
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div id="galleryModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.5rem] max-w-lg w-full p-5 sm:p-6 shadow-2xl border-4 border-white relative text-center">
+            <button onclick="closeGalleryModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-inkDark hover:bg-coralPop hover:text-white flex items-center justify-center shadow transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="galleryModalArt" class="h-56 sm:h-60 rounded-[2rem] bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-8xl mb-4 shadow-inner">
+                🎒
+            </div>
+            <h3 id="galleryModalTitle" class="font-display font-bold text-xl text-inkDark mb-2">Tajuk Galeri</h3>
+            <p id="galleryModalDesc" class="text-slate-600 text-sm leading-relaxed mb-4">Keterangan gambar.</p>
+            <button onclick="closeGalleryModal()" class="btn-bubbly bg-sunnyYellow text-inkDark font-display font-bold text-xs px-6 py-2.5 rounded-full">
+                Tutup Galeri ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactive Navigation, Search, Filtering, Language Switcher & Modals -->
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        // Copy School Song Lyrics
+        function copySchoolLyrics() {
+            const lyrics = `LAGU SEKOLAH: CITA USAHA JAYA\n\nSK. Lok Yuk Sekolahku\nMegah menuju gemilang\nWarganya berwawasan padu\nCapai cita murni bersama\nTangan dijulang mencapai tekad\nSukan berjaya mekar rohani\n\nC/o:\nCita Usaha Jaya\nCogan kata jadi nyata\nMinda cergas jiwa berilmu\nJadi teras warga kami\n\nSK. Lok Yuk sekolahku\nMegah menuju gemilang\nWarganya berwawasan padu\nCapai cita murni bersama\nHarum di persada Kinabalu\nGemilang SK. Lok Yuk Telipok\n\nLagu & Lirik: En. Joimin B. Yabi, En. Saidon B. Jinsit & Guru-guru SK. Lok Yuk Telipok`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = lyrics;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const status = document.getElementById('copyLyricsStatus');
+            if (status) {
+                status.classList.remove('hidden');
+                setTimeout(() => status.classList.add('hidden'), 3000);
+            }
+        }
+
+        // Program Filter Functionality
+        function filterPrograms(category) {
+            const cards = document.querySelectorAll('.program-card');
+            const tabs = document.querySelectorAll('.prog-tab');
+
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-tealPrimary', 'text-white');
+                tab.classList.add('bg-white', 'text-slate-600');
+            });
+
+            const activeTab = document.getElementById('tab-' + category);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-slate-600');
+                activeTab.classList.add('bg-tealPrimary', 'text-white');
+            }
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Info Modal Functions
+        function openInfoModal(title, body) {
+            document.getElementById('infoModalTitle').textContent = title;
+            document.getElementById('infoModalBody').textContent = body;
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+        }
+
+        // Gallery Lightbox Modal Functions
+        function openGalleryModal(title, desc, emoji, gradientClass) {
+            const artBox = document.getElementById('galleryModalArt');
+            artBox.className = `h-56 sm:h-60 rounded-[2rem] bg-gradient-to-br ${gradientClass} flex items-center justify-center text-8xl mb-4 shadow-inner`;
+            artBox.textContent = emoji;
+            document.getElementById('galleryModalTitle').textContent = title;
+            document.getElementById('galleryModalDesc').textContent = desc;
+            document.getElementById('galleryModal').classList.remove('hidden');
+        }
+
+        function closeGalleryModal() {
+            document.getElementById('galleryModal').classList.add('hidden');
+        }
+
+        // Contact Form Submit Handler
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            openInfoModal('Mesej Berjaya Dihantar! 💌', 'Terima kasih kerana menghubungi SK Lok Yuk Telipok, Tuaran. Pihak pentadbiran kami akan menyemak mesej anda dan memberi maklum balas secepat mungkin.');
+            e.target.reset();
+        }
+
+        // Search Modal & Live Search Index
+        const searchableItems = [
+            { title: "Barisan AKP (Anggota Kumpulan Pelaksana)", desc: "Direktori & koleksi gambar Barisan AKP SK Lok Yuk Telipok.", link: "#barisan-akp", icon: "💼" },
+            { title: "Barisan Guru Prasekolah", desc: "Direktori & koleksi gambar Barisan Guru Prasekolah SK Lok Yuk Telipok.", link: "#guru-prasekolah", icon: "🌈" },
+            { title: "Barisan Guru Tahap 1 (Tahun 1, 2 & 3)", desc: "Direktori & koleksi gambar Barisan Guru Tahap 1 SK Lok Yuk Telipok.", link: "#guru-tahap-1", icon: "🧸" },
+            { title: "Barisan Guru Tahap 2 (Tahun 4, 5 & 6)", desc: "Direktori & koleksi gambar Barisan Guru Tahap 2 SK Lok Yuk Telipok.", link: "#guru-tahap-2", icon: "👩‍🏫" },
+            { title: "Barisan Ketua Panitia Mata Pelajaran (15 Panitia)", desc: "Roziah Moksin (BM), Rasinah Samoi (BI), Farhah Wahidah (Matematik), Nasir Rahmatullah (PI), Mohd Hisam (Sains), Lisabet Laura (RBT), Asmeh Sapin (Sejarah), Norazman Rado (PJPK), Kasmiah Sabli (PSV), Jeniffer Yakiun (Moral), Noraini Eusebio (Alam & Manusia), Mohd Amir Irwan (B. Arab), Catherine Stephen (Muzik), Chrisconniela Julis (BKD), Chong Chee Yeng (B. Cina).", link: "#ketua-panitia", icon: "📖" },
+            { title: "Carta Barisan Pentadbir (Di Puncak Amanah)", desc: "Guru Besar Lim Sien Ching, PK Pentadbiran Norhidah Essin@Yusin, PK HEM Veronica Oliver, PK Kokurikulum Mohd Hafiz Abd Karim, PK Petang John Chong Hoon Lung.", link: "#admin-chart", icon: "👑" },
+            { title: "Kata Aluan Guru Besar (Lim Sien Ching)", desc: "Ucapan mesra Guru Besar Lim Sien Ching buat warga sekolah.", link: "#welcome", icon: "👋" },
+            { title: "Visi, Misi & Motto (Cita Usaha Jaya)", desc: "Identiti dan hala tuju SK Lok Yuk Telipok.", link: "#profile", icon: "🌟" },
+            { title: "Lagu Sekolah: Cita Usaha Jaya", desc: "Lirik penuh lagu rasmi sekolah ciptaan En. Joimin B. Yabi, En. Saidon B. Jinsit & Guru-guru SK Lok Yuk Telipok.", link: "#school-song", icon: "🎵" },
+            { title: "Maksud Logo Sekolah (9 Simbol & Warna)", desc: "Kuning, Biru, Merah, Cita Usaha Jaya, Buku & Mata Pena, Obor, Roda Bergigi, Garisan Hijau, Bentuk Bulat.", link: "#logo-meaning", icon: "🛡️" },
+            { title: "Sejarah & Latar Belakang Sekolah (Sejak 1920)", desc: "Sekolah Mission BCCM, 2.5 hektar, SRK (1983), SK (2005), PCG (2006).", link: "#history", icon: "📜" },
+            { title: "Pendaftaran Murid Tahun 1 (2027)", desc: "Makluman pengesahan penempatan melalui idMe KPM.", link: "#news", icon: "🎒" },
+            { title: "Karnival STEM & Robotik Cilik", desc: "Pameran inovasi sains, kereta solar dan roket air.", link: "#news", icon: "🚀" },
+            { title: "Kejohanan Sukan Tahunan", desc: "Aktiviti balapan dan sukaneka meriah di Tuaran.", link: "#news", icon: "🏃‍♂️" },
+            { title: "Program Akademik & DELIMa", desc: "Kelas pintar digital dan aktiviti kurikulum PAK21.", link: "#programs", icon: "💻" },
+            { title: "Kokurikulum & 1Murid 1Sukan", desc: "Pengakap, TKRS, Puteri Islam, Badminton dan Bola Sepak.", link: "#programs", icon: "⚽" },
+            { title: "Galeri Foto Aktiviti Sekolah", desc: "Koleksi memori ceria murid dan guru.", link: "#gallery", icon: "📸" },
+            { title: "Pautan Pantas KPM (DELIMa, idMe, HRMIS)", desc: "Akses sistem rasmi Kementerian Pendidikan Malaysia.", link: "#quicklinks", icon: "⚡" },
+            { title: "Hubungi & Alamat Sekolah", desc: "Peti Surat 176, 89208 Tuaran, Sabah | Tel/Fax: 088-491045 | xca4351@moe.edu.my", link: "#contact", icon: "💌" }
+        ];
+
+        function toggleSearchModal() {
+            const modal = document.getElementById('searchModal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                setTimeout(() => document.getElementById('searchInput').focus(), 100);
+            }
+        }
+
+        function performSearch(query) {
+            const resultsBox = document.getElementById('searchResults');
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                resultsBox.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">Masukkan kata kunci di atas untuk melihat pautan berkaitan ✨</div>';
+                return;
+            }
+            const matches = searchableItems.filter(item =>
+                item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+            );
+            if (matches.length === 0) {
+                resultsBox.innerHTML = '<div class="text-xs text-slate-500 text-center py-4">Tiada padanan ditemui. Cuba kata kunci lain 😊</div>';
+                return;
+            }
+            resultsBox.innerHTML = matches.map(item => `
+                <a href="${item.link}" onclick="toggleSearchModal()" class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 hover:bg-tealLight/60 transition">
+                    <span class="text-xl">${item.icon}</span>
+                    <div>
+                        <div class="font-display font-bold text-sm text-inkDark">${item.title}</div>
+                        <div class="text-xs text-slate-500 line-clamp-2">${item.desc}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // 4-Language Switcher (BM, EN, AR, ZH)
+        const translations = {
+            ms: {
+                tickerBadge: "✨ HEBAHAN",
+                tickerText: "Pendaftaran Murid Tahun 1 Sesi 2027 kini dibuka! Jom sertai keluarga ceria SK Lok Yuk Telipok!",
+                brandTagline: "Ceria & Cemerlang",
+                navHome: "Utama",
+                navProfile: "Profil",
+                navNews: "Berita",
+                navPrograms: "Program",
+                navGallery: "Galeri",
+                navContact: "Hubungi",
+                heroBadge: "Selamat Datang ke Laman Web Rasmi",
+                heroTitle1: "Belajar Dengan",
+                heroTitle2: "Ceria, Kreatif & Cemerlang!",
+                heroDesc: "SK Lok Yuk Telipok, Tuaran melahirkan generasi berilmu, berakhlak mulia, dan berdaya saing berteraskan cogan kata “Cita Usaha Jaya” dalam persekitaran yang selamat dan menyeronokkan.",
+                heroBtnExplore: "Kenali Sekolah Kami"
+            },
+            en: {
+                tickerBadge: "✨ NOTICE",
+                tickerText: "Year 1 Student Registration for 2027 Session is now open! Join the cheerful SK Lok Yuk Telipok family!",
+                brandTagline: "Cheerful & Excellent",
+                navHome: "Home",
+                navProfile: "Profile",
+                navNews: "News",
+                navPrograms: "Programs",
+                navGallery: "Gallery",
+                navContact: "Contact",
+                heroBadge: "Welcome to Our Official Portal",
+                heroTitle1: "Learning With",
+                heroTitle2: "Joy, Creativity & Excellence!",
+                heroDesc: "SK Lok Yuk Telipok, Tuaran nurtures knowledgeable, noble, and competitive students guided by our motto “Cita Usaha Jaya” in a safe and joyful environment.",
+                heroBtnExplore: "Explore Our School"
+            },
+            ar: {
+                tickerBadge: "✨ إعلان",
+                tickerText: "التسجيل مفتوح الآن لتلاميذ الصف الأول للعام الدراسي ٢٠٢٧! انضموا إلى عائلة مدرسة لوك يوك تيليبوك السعيدة!",
+                brandTagline: "مرح وتميز",
+                navHome: "الرئيسية",
+                navProfile: "نبذة",
+                navNews: "الأخبار",
+                navPrograms: "البرامج",
+                navGallery: "المعرض",
+                navContact: "اتصل بنا",
+                heroBadge: "مرحباً بكم في الموقع الرسمي",
+                heroTitle1: "نتعلم بكل",
+                heroTitle2: "بهجة وإبداع وتفوق!",
+                heroDesc: "تسعى مدرسة لوك يوك تيليبوك الابتدائية في تواران إلى تنشئة جيل مثقف ومبدع تحت شعار «الطموح والاجتهاد والنجاح» في بيئة آمنة وممتعة.",
+                heroBtnExplore: "اكتشف مدرستنا"
+            },
+            zh: {
+                tickerBadge: "✨ 校园通告",
+                tickerText: "2027学年一年级新生报名现已开放！欢迎加入充满活力的斗亚兰乐育小学大家庭！",
+                brandTagline: "快乐与卓越",
+                navHome: "首页",
+                navProfile: "学校简介",
+                navNews: "最新动态",
+                navPrograms: "课程活动",
+                navGallery: "校园相册",
+                navContact: "联系我们",
+                heroBadge: "欢迎来到官方网站",
+                heroTitle1: "快乐学习，",
+                heroTitle2: "发挥创意，迈向卓越！",
+                heroDesc: "斗亚兰乐育小学秉持“志向、努力、成功”的校训，在安全愉快的校园环境中培育品学兼优、富有创造力的新一代。",
+                heroBtnExplore: "认识我们"
+            }
+        };
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.ms;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-sunnyYellow', 'text-inkDark');
+                btn.classList.add('text-white');
+            });
+            const activeBtn = document.getElementById('lang-' + lang);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-white');
+                activeBtn.classList.add('bg-sunnyYellow', 'text-inkDark');
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
