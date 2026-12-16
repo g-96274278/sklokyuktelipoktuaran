@@ -1598,48 +1598,33 @@
                                 </span>
                                 <div>
                                     <div data-i18n="conHoursLabel" class="font-display font-bold text-sm text-inkDark">Waktu Operasi Pejabat</div>
-                                    <div data-i18n="conHoursVal" class="text-xs sm:text-sm text-slate-600">Isnin – Khamis: 7.00 pagi – 4.30 petang<br>Jumaat: 7.00 pagi – 11.45 pagi & 2.00 – 4.30 petang</div>
+                                    <div data-i18n="conHoursVal" class="text-xs sm:text-sm text-slate-600">Isnin – Khamis: 8.00 pagi – 4.00 petang (Rehat: 1.00 – 2.00 petang)<br>Jumaat: 8.00 – 11.00 pagi &amp; 2.00 – 4.00 petang</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Interactive Friendly Contact Form -->
-                    <div class="lg:col-span-7 bg-gradient-to-br from-tealLight/50 via-oceanLight/40 to-sunnyLight/40 rounded-[2.2rem] p-6 sm:p-8 border-2 border-white">
-                        <h3 class="font-display font-bold text-xl text-inkDark mb-4 flex items-center gap-2">
-                            <span>✉️</span> <span data-i18n="formTitle">Hantar Mesej Pantas</span>
-                        </h3>
-                        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label data-i18n="formNameLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">Nama Penuh Anda *</label>
-                                    <input type="text" required placeholder="Cth: Puan Siti Aminah" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label data-i18n="formContactLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">No. Telefon / E-mel *</label>
-                                    <input type="text" required placeholder="Cth: 012-3456789" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm">
-                                </div>
+                    <div class="lg:col-span-7 bg-gradient-to-br from-tealLight/50 via-oceanLight/40 to-sunnyLight/40 rounded-[2.2rem] p-6 sm:p-8 border-2 border-white flex flex-col justify-center">
+                        <div class="text-center space-y-4">
+                            <div class="w-16 h-16 mx-auto rounded-3xl bg-white shadow-md flex items-center justify-center text-3xl">
+                                📝
                             </div>
-
-                            <div>
-                                <label data-i18n="formCatLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">Kategori Pertanyaan</label>
-                                <select class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm">
-                                    <option data-i18n="optReg">🎒 Pendaftaran & Pertukaran Murid</option>
-                                    <option data-i18n="optAcad">📚 Akademik & Kurikulum</option>
-                                    <option data-i18n="optSport">⚽ Kokurikulum & Sukan</option>
-                                    <option data-i18n="optPibg">🤝 Cadangan PIBG & Komuniti</option>
-                                </select>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-inkDark">
+                                <span data-i18n="formTitle">Hantar Pertanyaan Melalui Google Form</span>
+                            </h3>
+                            <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                                Setiap pertanyaan, aduan, atau cadangan anda akan direkodkan terus ke dalam <strong>Google Form Rasmi SK Lok Yuk Telipok</strong> dan disemak oleh pihak pentadbiran sekolah.
+                            </p>
+                            <div class="pt-2">
+                                <a id="googleFormLink" href="https://forms.gle/JXyNtvADoi3KdeLt5" target="_blank" rel="noopener noreferrer" class="btn-bubbly w-full sm:w-auto bg-gradient-to-r from-tealPrimary to-oceanBlue text-white font-display font-bold text-sm px-8 py-4 rounded-full inline-flex items-center justify-center gap-2">
+                                    <span>🚀</span> <span>Buka Google Form Pertanyaan ↗</span>
+                                </a>
                             </div>
-
-                            <div>
-                                <label data-i18n="formMsgLabel" class="block font-display font-semibold text-xs text-slate-700 mb-1.5">Mesej Anda *</label>
-                                <textarea rows="3" required placeholder="Tulis pertanyaan atau ucapan anda di sini..." class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-teal-100 focus:border-tealPrimary focus:outline-none text-sm"></textarea>
-                            </div>
-
-                            <button type="submit" class="btn-bubbly w-full sm:w-auto bg-gradient-to-r from-tealPrimary to-oceanBlue text-white font-display font-bold text-sm px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
-                                <span>🚀</span> <span data-i18n="formSubmit">Hantar Mesej Sekarang</span>
-                            </button>
-                        </form>
+                            <p class="text-[11px] text-slate-500 pt-2">
+                                *Semua maklumat anda adalah sulit dan hanya untuk kegunaan rasmi sekolah.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
